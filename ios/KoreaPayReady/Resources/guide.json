@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "sections": [
+    {
+      "id": "transit",
+      "title": { "en": "Subway & bus" },
+      "systemImage": "tram",
+      "items": [
+        {
+          "id": "transit-ticket",
+          "title": { "en": "Know how you will pay for the subway" },
+          "body": { "en": "TODO(verify): Describe current options (transit card from station machines, mobile top-up, open-loop rollout) with dates." },
+          "appliesTo": null,
+          "lastVerified": null,
+          "sourceURL": null
+        }
+      ]
+    },
+    {
+      "id": "intercityRail",
+      "title": { "en": "KTX & intercity bus" },
+      "systemImage": "train.side.front.car",
+      "items": [
+        {
+          "id": "rail-booking",
+          "title": { "en": "Book trains before you arrive" },
+          "body": { "en": "TODO(verify): Where foreign cards work for KTX and express bus booking." },
+          "appliesTo": null,
+          "lastVerified": null,
+          "sourceURL": null
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": { "en": "Food delivery" },
+      "systemImage": "takeoutbag.and.cup.and.straw",
+      "items": [
+        {
+          "id": "delivery-app",
+          "title": { "en": "Set up a delivery app" },
+          "body": { "en": "TODO(verify): Which delivery apps work without a Korean phone number and with foreign cards." },
+          "appliesTo": null,
+          "lastVerified": null,
+          "sourceURL": null
+        }
+      ]
+    },
+    {
+      "id": "taxi",
+      "title": { "en": "Taxi" },
+      "systemImage": "car",
+      "items": [
+        {
+          "id": "taxi-receipt",
+          "title": { "en": "Always ask for a receipt" },
+          "body": { "en": "TODO(verify): Receipt and official complaint channel for overcharging." },
+          "appliesTo": null,
+          "lastVerified": null,
+          "sourceURL": null
+        }
+      ]
+    },
+    {
+      "id": "taxRefund",
+      "title": { "en": "Tax refund" },
+      "systemImage": "doc.text",
+      "items": [
+        {
+          "id": "tax-refund-passport",
+          "title": { "en": "Carry your passport when shopping" },
+          "body": { "en": "TODO(verify): Eligibility, minimum purchase, and instant refund rules." },
+          "appliesTo": null,
+          "lastVerified": null,
+          "sourceURL": null
+        }
+      ]
+    },
+    {
+      "id": "cash",
+      "title": { "en": "Cash & ATM" },
+      "systemImage": "banknote",
+      "items": [
+        {
+          "id": "cash-backup",
+          "title": { "en": "Keep some cash as a backup" },
+          "body": { "en": "TODO(verify): Where cash is still needed and which ATMs accept foreign cards." },
+          "appliesTo": null,
+          "lastVerified": null,
+          "sourceURL": null
+        },
+        {
+          "id": "unionpay-tip",
+          "title": { "en": "UnionPay card holders" },
+          "body": { "en": "TODO(verify): Acceptance notes specific to UnionPay cards." },
+          "appliesTo": { "cardBrands": ["unionPay"], "os": null, "nationalities": null },
+          "lastVerified": null,
+          "sourceURL": null
+        }
+      ]
+    }
+  ]
+}

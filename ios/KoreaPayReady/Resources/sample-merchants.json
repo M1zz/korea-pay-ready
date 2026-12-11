@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sample-001",
+    "nameKo": "샘플 가게 A",
+    "nameEn": "Sample Store A (Myeongdong)",
+    "category": "cosmetics",
+    "latitude": 37.5636,
+    "longitude": 126.9850,
+    "district": "Myeongdong",
+    "source": "seed"
+  },
+  {
+    "id": "sample-002",
+    "nameKo": "샘플 가게 B",
+    "nameEn": "Sample Store B (Gwangjang Market)",
+    "category": "food",
+    "latitude": 37.5700,
+    "longitude": 126.9996,
+    "district": "Jongno",
+    "source": "seed"
+  },
+  {
+    "id": "sample-003",
+    "nameKo": "샘플 가게 C",
+    "nameEn": "Sample Store C (Seongsu)",
+    "category": "cafe",
+    "latitude": 37.5445,
+    "longitude": 127.0557,
+    "district": "Seongsu",
+    "source": "merchantVerified"
+  }
+]
