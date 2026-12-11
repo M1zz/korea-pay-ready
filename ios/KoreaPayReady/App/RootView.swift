@@ -19,4 +19,5 @@ struct RootView: View {
     RootView()
         .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!))
         .environment(ReportStore())
+        .environment(RideLogStore(defaults: UserDefaults(suiteName: "preview")!))
 }

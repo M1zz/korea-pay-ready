@@ -40,7 +40,7 @@ ios/
     Features/Prepare/
     Features/Map/
     Features/Taxi/
-    Resources/              # Localizable.xcstrings, guide.json, sample-merchants.json, Assets
+    Resources/              # Localizable.xcstrings, guide.json, fare-rules.json, sample-merchants.json, Assets
   KoreaPayReadyTests/       # Swift Testing
   KoreaPayReadyUITests/     # XCUITest
   KoreaPayReadyClip/        # App Clip target (placeholder screen; content in Phase 3)
@@ -53,7 +53,7 @@ docs/decisions/             # ADRs
 ```
 
 ## Current state (v0.1.0 skeleton)
-- Done: all five targets (app, App Clip, widgets, unit tests, UI tests) with a shared scheme, tabs, onboarding (nationality + card brands; OS is set to iOS automatically), checklist from bundled guide.json, sample map with in-memory reports, TrustScorer, ReportPolicy, ChecklistEngine, domain Codable round-trip tests, RideLog model, ride Live Activity UI.
+- Done: all five targets (app, App Clip, widgets, unit tests, UI tests) with a shared scheme, tabs, onboarding (nationality + card brands; OS is set to iOS automatically), checklist from bundled guide.json, sample map with in-memory reports, TrustScorer, ReportPolicy, ChecklistEngine, domain Codable round-trip tests. Guide content researched with sources (items backed only by blogs keep `lastVerified: null`). Fair Fare: `fare-rules.json` (Seoul, official table), `FareEngine` with tests, Taxi tab with route search, fair range, ride with Live Activity, actual fare log, overcharge report help.
 - Next: Phase 1 (see docs or the product doc): remote guide updates, SwiftData for check state, zh-Hans/ja strings.
 
 ## Domain model (keep names consistent across iOS, backend, web)

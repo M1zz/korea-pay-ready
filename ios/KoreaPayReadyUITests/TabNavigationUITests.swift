@@ -19,6 +19,6 @@ final class TabNavigationUITests: XCTestCase {
         }
 
         tabBar.buttons["Taxi"].tap()
-        XCTAssertTrue(app.staticTexts["Fair Fare is coming"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["taxi.from"].waitForExistence(timeout: 5))
     }
 }

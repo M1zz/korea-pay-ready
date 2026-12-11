@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-10",
+  "version": 2,
+  "updatedAt": "2026-12-11",
   "sections": [
     {
       "id": "transit",
@@ -8,12 +8,28 @@
       "systemImage": "tram",
       "items": [
         {
-          "id": "transit-ticket",
-          "title": { "en": "Know how you will pay for the subway" },
-          "body": { "en": "TODO(verify): Describe current options (transit card from station machines, mobile top-up, open-loop rollout) with dates." },
+          "id": "transit-climate-card",
+          "title": { "en": "Buy a Climate Card or single ticket with your own card" },
+          "body": { "en": "Since 17 March 2026, 440 new machines at 273 stations on Lines 1–8 take overseas Visa and Mastercard. Use them to buy a 1, 2, 3, 5 or 7-day Climate Card pass or a single-journey ticket. Expect a service fee of about 3.7%. Single-journey tickets work on the subway only." },
           "appliesTo": null,
-          "lastVerified": null,
-          "sourceURL": null
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://english.seoul.go.kr/climate-cards-and-single-journey-transit-tickets-now-accepting-international-credit-cards-no-cash-needed/"
+        },
+        {
+          "id": "transit-no-tap",
+          "title": { "en": "You can't tap your own card at the gate yet" },
+          "body": { "en": "Subway gates and Seoul buses don't accept overseas cards directly. Tapping a foreign card is planned for Seoul city buses from 2027. Until then, ride with a Climate Card, a single ticket or a T-money card." },
+          "appliesTo": null,
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://www.koreaherald.com/article/10878189"
+        },
+        {
+          "id": "transit-tmoney-cash",
+          "title": { "en": "Bring won cash to top up T-money" },
+          "body": { "en": "The new card machines sell Climate Cards and single tickets only. Topping up a regular T-money card still needs won cash, at a convenience store or a station machine." },
+          "appliesTo": null,
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://english.seoul.go.kr/climate-cards-and-single-journey-transit-tickets-now-accepting-international-credit-cards-no-cash-needed/"
         }
       ]
     },
@@ -23,12 +39,20 @@
       "systemImage": "train.side.front.car",
       "items": [
         {
-          "id": "rail-booking",
-          "title": { "en": "Book trains before you arrive" },
-          "body": { "en": "TODO(verify): Where foreign cards work for KTX and express bus booking." },
+          "id": "rail-korail-site",
+          "title": { "en": "Book KTX on Korail's English site" },
+          "body": { "en": "Korail's site for foreign visitors is in English and takes overseas credit cards. Keep your passport name and card ready. If your card is declined, try another card before you travel, not at the station." },
           "appliesTo": null,
           "lastVerified": null,
-          "sourceURL": null
+          "sourceURL": "https://www.letskorail.com"
+        },
+        {
+          "id": "rail-korail-pass",
+          "title": { "en": "Consider the Korail Pass for many train trips" },
+          "body": { "en": "The Korail Pass is only for foreign visitors. You need a valid passport and a credit card to buy it." },
+          "appliesTo": null,
+          "lastVerified": null,
+          "sourceURL": "https://www.letskorail.com"
         }
       ]
     },
@@ -38,12 +62,12 @@
       "systemImage": "takeoutbag.and.cup.and.straw",
       "items": [
         {
-          "id": "delivery-app",
-          "title": { "en": "Set up a delivery app" },
-          "body": { "en": "TODO(verify): Which delivery apps work without a Korean phone number and with foreign cards." },
+          "id": "delivery-baemin",
+          "title": { "en": "Try Baemin, keep Shuttle as a backup" },
+          "body": { "en": "Recent reports say Baemin lets you verify an overseas phone number by text and pay with a foreign card, including through Apple Pay. Reports disagree, so test it on day one. Shuttle works without a Korean number but mainly covers Itaewon, Gangnam and Hongdae." },
           "appliesTo": null,
           "lastVerified": null,
-          "sourceURL": null
+          "sourceURL": "https://koreasorted.com/food-delivery-korea-foreigners/"
         }
       ]
     },
@@ -53,12 +77,28 @@
       "systemImage": "car",
       "items": [
         {
-          "id": "taxi-receipt",
-          "title": { "en": "Always ask for a receipt" },
-          "body": { "en": "TODO(verify): Receipt and official complaint channel for overcharging." },
+          "id": "taxi-kride",
+          "title": { "en": "Install k.ride before you land" },
+          "body": { "en": "k.ride is Kakao Mobility's taxi app for visitors. Sign up with Google, Apple or email, no Korean number needed. Pay with an overseas card or Alipay+. It calls the same taxis as Kakao T. A service fee is added on top of the meter fare." },
           "appliesTo": null,
-          "lastVerified": null,
-          "sourceURL": null
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://kride.kakaomobility.com/"
+        },
+        {
+          "id": "taxi-meter",
+          "title": { "en": "Know how the meter counts" },
+          "body": { "en": "A standard Seoul taxi starts at ₩4,800 for the first 1.6 km, then adds ₩100 every 131 m, or every 30 seconds in slow traffic. From 10 pm to 4 am the fare is 20% higher, and 40% higher from 11 pm to 2 am. Leaving Seoul adds 20%. Use the Taxi tab to see a fair range." },
+          "appliesTo": null,
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://news.seoul.go.kr/traffic/archives/1659"
+        },
+        {
+          "id": "taxi-receipt",
+          "title": { "en": "Ask for a receipt and report overcharging" },
+          "body": { "en": "Seoul taxi receipts show the fare, times and any surcharge in English. If you were overcharged, call the Dasan Call Center at 02-120, press 9, then 1 for English (9 am–6 pm), or scan the complaint QR code inside the taxi. Note the plate number." },
+          "appliesTo": null,
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://english.seoul.go.kr/seoul-cracks-down-on-taxi-overcharging-of-foreigners-with-english-receipts-and-other-service-improvements/"
         }
       ]
     },
@@ -68,12 +108,12 @@
       "systemImage": "doc.text",
       "items": [
         {
-          "id": "tax-refund-passport",
-          "title": { "en": "Carry your passport when shopping" },
-          "body": { "en": "TODO(verify): Eligibility, minimum purchase, and instant refund rules." },
+          "id": "tax-refund-instant",
+          "title": { "en": "Get the tax back at the till" },
+          "body": { "en": "Show your passport at a Tax Free store. A single purchase from ₩15,000 up to ₩1,000,000 gets the tax taken off right away, up to ₩5,000,000 for the whole trip. Take the goods out of Korea within 3 months. Bigger purchases are refunded at the airport or a city refund counter." },
           "appliesTo": null,
-          "lastVerified": null,
-          "sourceURL": null
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765"
         }
       ]
     },
@@ -83,20 +123,43 @@
       "systemImage": "banknote",
       "items": [
         {
-          "id": "cash-backup",
-          "title": { "en": "Keep some cash as a backup" },
-          "body": { "en": "TODO(verify): Where cash is still needed and which ATMs accept foreign cards." },
+          "id": "cash-atm",
+          "title": { "en": "Withdraw at a Global ATM" },
+          "body": { "en": "Look for ATMs marked Global, including many in convenience stores. Expect a fee of about ₩3,600–4,000 per withdrawal plus your own bank's fee. When the ATM offers your home currency, choose won for a better rate." },
           "appliesTo": null,
           "lastVerified": null,
-          "sourceURL": null
+          "sourceURL": "https://www.haniseoul.com/travels/korea/atm-korea"
         },
         {
-          "id": "unionpay-tip",
-          "title": { "en": "UnionPay card holders" },
-          "body": { "en": "TODO(verify): Acceptance notes specific to UnionPay cards." },
+          "id": "unionpay-subway",
+          "title": { "en": "Your UnionPay card works at subway card machines" },
+          "body": { "en": "The new subway card machines accept UnionPay as well as Visa, Mastercard, JCB and American Express, so you can buy a Climate Card or single ticket without cash." },
           "appliesTo": { "cardBrands": ["unionPay"], "os": null, "nationalities": null },
-          "lastVerified": null,
-          "sourceURL": null
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://www.koreaherald.com/article/10907215"
+        }
+      ]
+    },
+    {
+      "id": "wallets",
+      "title": { "en": "Apps from home" },
+      "systemImage": "qrcode",
+      "items": [
+        {
+          "id": "wallet-alipay-wechat",
+          "title": { "en": "Pay with Alipay or WeChat Pay" },
+          "body": { "en": "Look for the Alipay+ or ZeroPay sign at the counter. Alipay+ is accepted at more than 2 million stores in Korea, and WeChat Pay can scan Korea's local payment QR codes." },
+          "appliesTo": { "cardBrands": null, "os": null, "nationalities": ["CN", "HK"] },
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://www.chinadaily.com.cn/a/202604/24/WS69eac568a310d6866eb45429.html"
+        },
+        {
+          "id": "wallet-paypay",
+          "title": { "en": "Pay with PayPay" },
+          "body": { "en": "PayPay works in Korea at stores showing the Alipay+ or ZeroPay sign. The app shows the amount in won and in yen." },
+          "appliesTo": { "cardBrands": null, "os": null, "nationalities": ["JP"] },
+          "lastVerified": "2026-12-11",
+          "sourceURL": "https://about.paypay.ne.jp/en/pr/20250916/01/"
         }
       ]
     }

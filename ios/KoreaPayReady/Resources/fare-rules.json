@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "region": "seoul",
+      "baseFare": 4800,
+      "baseDistanceMeters": 1600,
+      "distanceUnitMeters": 131,
+      "distanceUnitFare": 100,
+      "timeUnitSeconds": 30,
+      "timeUnitFare": 100,
+      "slowSpeedThresholdKmh": 15.72,
+      "nightSurcharges": [
+        { "start": "22:00", "end": "23:00", "multiplier": 1.2 },
+        { "start": "23:00", "end": "02:00", "multiplier": 1.4 },
+        { "start": "02:00", "end": "04:00", "multiplier": 1.2 }
+      ],
+      "outOfCitySurcharge": 0.2,
+      "effectiveFrom": "2023-02-01",
+      "sourceURL": "https://news.seoul.go.kr/traffic/archives/1659",
+      "lastVerified": "2026-12-11"
+    }
+  ],
+  "complaint": {
+    "phone": "+82-2-120",
+    "phoneSteps": "Call 02-120, press 9, then 1 for English (9 am–6 pm KST).",
+    "infoURL": "https://english.seoul.go.kr/seoul-simplifies-taxi-complaint-reports-for-international-tourists-with-qr-codes/",
+    "lastVerified": "2026-12-11"
+  }
+}

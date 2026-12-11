@@ -1,6 +1,6 @@
 import Foundation
 
-/// Taxi fare rules for one region. Values come from fare-rules.json (Phase 4), never hardcoded.
+/// Taxi fare rules for one region. Values come from fare-rules.json, never hardcoded.
 struct FareRule: Codable, Sendable {
     struct NightSurcharge: Codable, Sendable {
         /// Local start time "HH:mm" (Asia/Seoul).
@@ -47,4 +47,32 @@ struct RideLog: Codable, Identifiable, Hashable, Sendable {
     var actualFare: Int?
     let startedAt: Date
     var endedAt: Date?
+}
+
+/// Contents of fare-rules.json.
+struct FareRules: Codable, Sendable {
+    struct Complaint: Codable, Sendable {
+        let phone: String
+        let phoneSteps: String
+        let infoURL: URL
+        let lastVerified: String
+    }
+
+    let version: Int
+    let rules: [FareRule]
+    let complaint: Complaint
+
+    func rule(for region: String) -> FareRule? {
+        rules.first { $0.region == region }
+    }
+}
+
+enum FareRulesRepository {
+    /// Bundled copy. Remote updates come with the guide updates in Phase 1.
+    static func loadBundled(bundle: Bundle = .main) throws -> FareRules {
+        guard let url = bundle.url(forResource: "fare-rules", withExtension: "json") else {
+            throw LoaderError.missingResource("fare-rules.json")
+        }
+        return try JSONDecoder().decode(FareRules.self, from: Data(contentsOf: url))
+    }
 }

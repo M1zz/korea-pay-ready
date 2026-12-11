@@ -1,19 +1,264 @@
+import MapKit
 import SwiftUI
 
-/// Placeholder for Fair Fare (Phase 4).
+/// Fair Fare: pick a route, see a fair price range, ride with a Live Activity, log what you paid.
 struct TaxiView: View {
+    @Environment(RideLogStore.self) private var rideLogStore
+
+    @State private var origin: RideEndpoint? = .currentLocation
+    @State private var destination: RideEndpoint?
+    @State private var leavesCity = false
+    @State private var picking: PickTarget?
+
+    @State private var route: MKRoute?
+    @State private var routeError: String?
+    @State private var isRouting = false
+
+    @State private var session: RideSession?
+    @State private var endedRide: RideLog?
+    @State private var rules: FareRules? = try? FareRulesRepository.loadBundled()
+
+    private enum PickTarget: Identifiable {
+        case origin, destination
+        var id: Self { self }
+    }
+
+    private var rule: FareRule? { rules?.rule(for: "seoul") }
+
     var body: some View {
         NavigationStack {
-            ContentUnavailableView {
-                Label("Fair Fare is coming", systemImage: "car")
-            } description: {
-                Text("See a fair price range before you ride a taxi in Seoul.")
+            Form {
+                if let session {
+                    RideInProgressSection(session: session) {
+                        Task { await endRide(session) }
+                    }
+                } else {
+                    routeSection
+                    estimateSection
+                }
+                historySection
             }
             .navigationTitle("Taxi")
+            .sheet(item: $picking) { target in
+                PlaceSearchView(
+                    title: target == .origin ? "From" : "To",
+                    offersCurrentLocation: target == .origin
+                ) { endpoint in
+                    if target == .origin { origin = endpoint } else { destination = endpoint }
+                }
+            }
+            .sheet(item: $endedRide) { ride in
+                EndRideView(ride: ride, complaint: rules?.complaint) { rideLogStore.save($0) }
+            }
+            .task(id: routeKey) {
+                await loadRoute()
+            }
+        }
+    }
+
+    // MARK: Sections
+
+    private var routeSection: some View {
+        Section {
+            EndpointRow(label: "From", endpoint: origin, placeholder: "Choose start") { picking = .origin }
+                .accessibilityIdentifier("taxi.from")
+            EndpointRow(label: "To", endpoint: destination, placeholder: "Where to?") { picking = .destination }
+                .accessibilityIdentifier("taxi.to")
+            Toggle("Ride ends outside Seoul", isOn: $leavesCity)
+        } footer: {
+            Text("Leaving Seoul adds a surcharge. Incheon Airport counts as outside Seoul only past the city border.")
+        }
+    }
+
+    @ViewBuilder
+    private var estimateSection: some View {
+        if isRouting {
+            Section { ProgressView("Finding the route…") }
+        } else if let routeError {
+            Section {
+                Label(routeError, systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange)
+            }
+        } else if let route, let rule, let estimate = estimate(for: route, rule: rule) {
+            Section {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Fair fare")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text(fareRange(estimate))
+                        .font(.largeTitle.bold())
+                        .minimumScaleFactor(0.6)
+                    Text("\(distanceText(route.distance)) · about \(Duration.seconds(route.expectedTravelTime).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+
+                Button {
+                    startRide(estimate: estimate)
+                } label: {
+                    Label("Start ride", systemImage: "car.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+            } footer: {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(estimate.assumptions, id: \.self) { Text($0) }
+                    Text("Seoul standard taxi fares from \(rule.effectiveFrom). Last verified \(rule.lastVerified).")
+                    Link("Official fare table", destination: rule.sourceURL)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var historySection: some View {
+        if !rideLogStore.rides.isEmpty {
+            Section("Your rides") {
+                ForEach(rideLogStore.rides) { ride in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(ride.origin.name) → \(ride.destination.name)")
+                            .lineLimit(1)
+                        HStack {
+                            Text(ride.startedAt, format: .dateTime.month().day().hour().minute())
+                            Spacer()
+                            if let actual = ride.actualFare {
+                                Label {
+                                    Text(actual, format: .currency(code: "KRW"))
+                                } icon: {
+                                    Image(systemName: ride.looksOvercharged ? "exclamationmark.triangle.fill" : "checkmark.circle")
+                                }
+                                .foregroundStyle(ride.looksOvercharged ? .orange : .secondary)
+                            }
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityValue(ride.looksOvercharged ? Text("Above the fair range") : Text(""))
+                }
+            }
+        }
+    }
+
+    // MARK: Logic
+
+    /// Re-route when either end changes.
+    private var routeKey: String {
+        "\(origin?.id.uuidString ?? "-")|\(destination?.id.uuidString ?? "-")"
+    }
+
+    private func estimate(for route: MKRoute, rule: FareRule) -> FareEstimate? {
+        FareEngine.estimate(
+            .init(distanceMeters: route.distance, expectedSeconds: route.expectedTravelTime, departure: .now, leavesCity: leavesCity),
+            rule: rule
+        )
+    }
+
+    private func loadRoute() async {
+        route = nil
+        routeError = nil
+        guard let origin, let destination else { return }
+        if origin.item == nil {
+            CLLocationManager().requestWhenInUseAuthorization()
+        }
+        let request = MKDirections.Request()
+        request.source = origin.mapItem
+        request.destination = destination.mapItem
+        request.transportType = .automobile
+        request.departureDate = .now // travel time with expected traffic
+        isRouting = true
+        defer { isRouting = false }
+        do {
+            route = try await MKDirections(request: request).calculate().routes.first
+        } catch {
+            routeError = String(localized: "Couldn't find a driving route. Check your location permission or pick another place.")
+        }
+    }
+
+    private func startRide(estimate: FareEstimate) {
+        let newSession = RideSession(estimate: estimate)
+        newSession.start()
+        session = newSession
+    }
+
+    private func endRide(_ session: RideSession) async {
+        await session.stop()
+        self.session = nil
+        guard let route else { return }
+        let points = route.polyline.points()
+        let start = points[0].coordinate
+        let end = points[route.polyline.pointCount - 1].coordinate
+        endedRide = RideLog(
+            id: UUID(),
+            origin: RidePlace(name: origin?.name ?? "", latitude: start.latitude, longitude: start.longitude),
+            destination: RidePlace(name: destination?.name ?? "", latitude: end.latitude, longitude: end.longitude),
+            estimate: session.estimate,
+            actualFare: nil,
+            startedAt: session.startedAt,
+            endedAt: .now
+        )
+    }
+
+    private func distanceText(_ meters: CLLocationDistance) -> String {
+        Measurement(value: meters, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road))
+    }
+}
+
+private struct EndpointRow: View {
+    let label: LocalizedStringKey
+    let endpoint: RideEndpoint?
+    let placeholder: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            LabeledContent(label) {
+                if let endpoint {
+                    Text(endpoint.name).foregroundStyle(.primary)
+                } else {
+                    Text(placeholder).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .tint(.primary)
+    }
+}
+
+private struct RideInProgressSection: View {
+    let session: RideSession
+    let onEnd: () -> Void
+
+    var body: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Ride in progress", systemImage: "car.fill")
+                    .font(.headline)
+                Text(fareRange(session.estimate))
+                    .font(.title.bold())
+                HStack {
+                    Label {
+                        Text(timerInterval: session.startedAt...Date.distantFuture, countsDown: false)
+                    } icon: {
+                        Image(systemName: "clock")
+                    }
+                    Spacer()
+                    Text(Measurement(value: session.distanceMeters, unit: UnitLength.meters), format: .measurement(width: .abbreviated, usage: .road))
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+
+            Button("End ride", role: .destructive, action: onEnd)
+                .frame(maxWidth: .infinity)
+        } footer: {
+            Text("Your location is used only until you end the ride.")
         }
     }
 }
 
 #Preview {
     TaxiView()
+        .environment(RideLogStore(defaults: UserDefaults(suiteName: "preview")!))
 }
