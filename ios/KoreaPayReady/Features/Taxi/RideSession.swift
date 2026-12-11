@@ -3,22 +3,27 @@ import CoreLocation
 import Foundation
 import Observation
 
-/// A ride in progress: tracks distance with location (only while riding) and keeps the Live Activity current.
+/// A ride in progress. Location is used only between start and stop, to run a `FareMeter`
+/// and keep the Live Activity current.
 @MainActor
 @Observable
 final class RideSession {
     let startedAt = Date.now
     let estimate: FareEstimate
-    private(set) var distanceMeters: Double = 0
+    private(set) var meter: FareMeter
 
     @ObservationIgnored private let locationManager = CLLocationManager()
     @ObservationIgnored private var trackingTask: Task<Void, Never>?
     /// Only the id is kept: `Activity` is not Sendable, so it is looked up where it is used.
     @ObservationIgnored private var activityID: String?
-    @ObservationIgnored private var lastSentDistance: Double = 0
+    @ObservationIgnored private var lastSent: RideActivityAttributes.ContentState?
 
-    init(estimate: FareEstimate) {
+    /// GPS jumps faster than this are ignored.
+    private static let maxPlausibleSpeed: CLLocationSpeed = 200 / 3.6
+
+    init(estimate: FareEstimate, rule: FareRule, leavesCity: Bool) {
         self.estimate = estimate
+        meter = FareMeter(rule: rule, start: startedAt, leavesCity: leavesCity)
     }
 
     func start() {
@@ -28,15 +33,18 @@ final class RideSession {
             var previous: CLLocation?
             do {
                 for try await update in CLLocationUpdate.liveUpdates(.automotiveNavigation) {
-                    guard let self, let location = update.location else { continue }
-                    if let previous, location.horizontalAccuracy < 50 {
-                        self.distanceMeters += location.distance(from: previous)
+                    guard let self, let location = update.location, location.horizontalAccuracy < 50 else { continue }
+                    if let previous {
+                        let meters = location.distance(from: previous)
+                        let seconds = location.timestamp.timeIntervalSince(previous.timestamp)
+                        guard seconds > 0, meters / seconds < Self.maxPlausibleSpeed else { continue }
+                        self.meter.record(meters: meters, seconds: seconds, at: location.timestamp)
+                        await self.updateLiveActivityIfNeeded()
                     }
                     previous = location
-                    await self.updateLiveActivityIfNeeded()
                 }
             } catch {
-                // Location stopped (e.g. permission denied). The ride still works without distance.
+                // Location stopped (e.g. permission denied). The fair range still works without the meter.
             }
         }
     }
@@ -50,28 +58,33 @@ final class RideSession {
         activityID = nil
     }
 
+    private var state: RideActivityAttributes.ContentState {
+        .init(distanceMeters: meter.distanceMeters, meterFare: meter.fare)
+    }
+
     private func startLiveActivity() {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         let attributes = RideActivityAttributes(startedAt: startedAt, estimateMin: estimate.min, estimateMax: estimate.max)
-        activityID = try? Activity.request(
-            attributes: attributes,
-            content: .init(state: .init(distanceMeters: 0), staleDate: nil)
-        ).id
+        activityID = try? Activity.request(attributes: attributes, content: .init(state: state, staleDate: nil)).id
     }
 
-    /// Updates every 100 m to keep Live Activity updates within budget.
+    /// Sends an update when the fare changes or every 100 m, not on every GPS fix.
     private func updateLiveActivityIfNeeded() async {
-        guard let activityID, distanceMeters - lastSentDistance >= 100 else { return }
-        lastSentDistance = distanceMeters
-        await Self.updateActivity(id: activityID, distanceMeters: distanceMeters)
+        guard let activityID else { return }
+        let current = state
+        if let lastSent, lastSent.meterFare == current.meterFare, current.distanceMeters - lastSent.distanceMeters < 100 {
+            return
+        }
+        lastSent = current
+        await Self.updateActivity(id: activityID, state: current)
     }
 
     private nonisolated static func activity(id: String) -> Activity<RideActivityAttributes>? {
         Activity<RideActivityAttributes>.activities.first { $0.id == id }
     }
 
-    private nonisolated static func updateActivity(id: String, distanceMeters: Double) async {
-        await activity(id: id)?.update(.init(state: .init(distanceMeters: distanceMeters), staleDate: nil))
+    private nonisolated static func updateActivity(id: String, state: RideActivityAttributes.ContentState) async {
+        await activity(id: id)?.update(.init(state: state, staleDate: nil))
     }
 
     private nonisolated static func endActivity(id: String) async {

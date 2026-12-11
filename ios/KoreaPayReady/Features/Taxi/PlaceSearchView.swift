@@ -12,6 +12,19 @@ struct RideEndpoint: Identifiable {
     }
 
     var mapItem: MKMapItem { item ?? .forCurrentLocation() }
+
+    /// nil for the current location, which the map shows as the user's own dot.
+    var coordinate: CLLocationCoordinate2D? { item?.placemark.coordinate }
+
+    /// A spot the visitor tapped on the map.
+    init(pinnedAt coordinate: CLLocationCoordinate2D, name: String) {
+        self.init(name: name, item: MKMapItem(placemark: MKPlacemark(coordinate: coordinate)))
+    }
+
+    init(name: String, item: MKMapItem?) {
+        self.name = name
+        self.item = item
+    }
 }
 
 /// Searches places around Seoul as the visitor types.
@@ -24,7 +37,7 @@ struct PlaceSearchView: View {
     @State private var query = ""
     @State private var results: [MKMapItem] = []
 
-    private static let seoulRegion = MKCoordinateRegion(
+    static let seoulRegion = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 37.5665, longitude: 126.9780),
         span: MKCoordinateSpan(latitudeDelta: 0.6, longitudeDelta: 0.6)
     )

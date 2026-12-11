@@ -17,6 +17,7 @@ struct TaxiView: View {
     @State private var session: RideSession?
     @State private var endedRide: RideLog?
     @State private var rules: FareRules? = try? FareRulesRepository.loadBundled()
+    @State private var camera: MapCameraPosition = .userLocation(fallback: .region(PlaceSearchView.seoulRegion))
 
     private enum PickTarget: Identifiable {
         case origin, destination
@@ -28,6 +29,7 @@ struct TaxiView: View {
     var body: some View {
         NavigationStack {
             Form {
+                mapSection
                 if let session {
                     RideInProgressSection(session: session) {
                         Task { await endRide(session) }
@@ -57,6 +59,41 @@ struct TaxiView: View {
     }
 
     // MARK: Sections
+
+    private var mapSection: some View {
+        Section {
+            MapReader { proxy in
+                Map(position: $camera) {
+                    UserAnnotation()
+                    if let coordinate = origin?.coordinate {
+                        Marker("From", systemImage: "figure.wave", coordinate: coordinate)
+                            .tint(.blue)
+                    }
+                    if let coordinate = destination?.coordinate {
+                        Marker("To", systemImage: "flag.fill", coordinate: coordinate)
+                            .tint(.red)
+                    }
+                    if let route {
+                        MapPolyline(route)
+                            .stroke(.blue, lineWidth: 5)
+                    }
+                }
+                .mapControls {
+                    MapUserLocationButton()
+                }
+                .onTapGesture { point in
+                    guard session == nil, let coordinate = proxy.convert(point, from: .local) else { return }
+                    Task { await pinDestination(at: coordinate) }
+                }
+            }
+            .frame(height: 280)
+            .listRowInsets(EdgeInsets())
+        } footer: {
+            if session == nil {
+                Text("Tap the map to set where you're going, or search below.")
+            }
+        }
+    }
 
     private var routeSection: some View {
         Section {
@@ -159,6 +196,7 @@ struct TaxiView: View {
         route = nil
         routeError = nil
         guard let origin, let destination else { return }
+        defer { camera = .automatic } // fit both ends and the route
         if origin.item == nil {
             CLLocationManager().requestWhenInUseAuthorization()
         }
@@ -176,10 +214,18 @@ struct TaxiView: View {
         }
     }
 
+    private func pinDestination(at coordinate: CLLocationCoordinate2D) async {
+        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        let name = try? await CLGeocoder().reverseGeocodeLocation(location).first?.name
+        destination = RideEndpoint(pinnedAt: coordinate, name: name ?? String(localized: "Pinned place"))
+    }
+
     private func startRide(estimate: FareEstimate) {
-        let newSession = RideSession(estimate: estimate)
+        guard let rule else { return }
+        let newSession = RideSession(estimate: estimate, rule: rule, leavesCity: leavesCity)
         newSession.start()
         session = newSession
+        camera = .userLocation(followsHeading: false, fallback: .automatic)
     }
 
     private func endRide(_ session: RideSession) async {
@@ -232,10 +278,16 @@ private struct RideInProgressSection: View {
     var body: some View {
         Section {
             VStack(alignment: .leading, spacing: 8) {
-                Label("Ride in progress", systemImage: "car.fill")
-                    .font(.headline)
-                Text(fareRange(session.estimate))
-                    .font(.title.bold())
+                Text("The meter should show about")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text(session.meter.fare, format: .currency(code: "KRW"))
+                    .font(.largeTitle.bold())
+                    .contentTransition(.numericText())
+                    .animation(.default, value: session.meter.fare)
+                Text("Fair range for this route: \(fareRange(session.estimate))")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 HStack {
                     Label {
                         Text(timerInterval: session.startedAt...Date.distantFuture, countsDown: false)
@@ -243,7 +295,7 @@ private struct RideInProgressSection: View {
                         Image(systemName: "clock")
                     }
                     Spacer()
-                    Text(Measurement(value: session.distanceMeters, unit: UnitLength.meters), format: .measurement(width: .abbreviated, usage: .road))
+                    Text(Measurement(value: session.meter.distanceMeters, unit: UnitLength.meters), format: .measurement(width: .abbreviated, usage: .road))
                 }
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -253,7 +305,7 @@ private struct RideInProgressSection: View {
             Button("End ride", role: .destructive, action: onEnd)
                 .frame(maxWidth: .infinity)
         } footer: {
-            Text("Your location is used only until you end the ride.")
+            Text("Counted from your location like a real meter: by distance when moving, by time in slow traffic, with the night surcharge for each moment. Your location is used only until you end the ride.")
         }
     }
 }

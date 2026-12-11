@@ -5,6 +5,8 @@ import Foundation
 struct RideActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable, Sendable {
         var distanceMeters: Double
+        /// What the meter should show now, from distance and time so far.
+        var meterFare: Int
     }
 
     let startedAt: Date

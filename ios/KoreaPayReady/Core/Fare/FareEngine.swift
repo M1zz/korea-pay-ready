@@ -66,7 +66,7 @@ enum FareEngine {
     }
 
     /// The final fare is rounded at the 10-won digit, i.e. to the nearest 100 won.
-    private static func roundedFare(_ fare: Double) -> Int {
+    static func roundedFare(_ fare: Double) -> Int {
         Int((fare / 100).rounded()) * 100
     }
 

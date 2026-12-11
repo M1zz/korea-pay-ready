@@ -7,10 +7,18 @@ struct RideLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: RideActivityAttributes.self) { context in
             VStack(alignment: .leading, spacing: 8) {
-                Label("Fair fare", systemImage: "car")
-                    .font(.headline)
-                FareRangeText(attributes: context.attributes)
-                    .font(.title2.bold())
+                Label("Meter should show about", systemImage: "car")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text(context.state.meterFare, format: .currency(code: "KRW"))
+                    .font(.title.bold())
+                    .contentTransition(.numericText())
+                HStack(spacing: 4) {
+                    Text("Fair range")
+                    FareRangeText(attributes: context.attributes)
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
                 HStack {
                     Label {
                         Text(timerInterval: context.attributes.startedAt...Date.distantFuture, countsDown: false)
@@ -33,16 +41,21 @@ struct RideLiveActivity: Widget {
                     DistanceText(meters: context.state.distanceMeters)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    FareRangeText(attributes: context.attributes)
-                        .font(.title3.bold())
+                    VStack(spacing: 2) {
+                        Text(context.state.meterFare, format: .currency(code: "KRW"))
+                            .font(.title2.bold())
+                        FareRangeText(attributes: context.attributes)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             } compactLeading: {
                 Image(systemName: "car")
                     .accessibilityLabel("Taxi ride")
             } compactTrailing: {
-                Text(timerInterval: context.attributes.startedAt...Date.distantFuture, countsDown: false)
+                Text(context.state.meterFare, format: .currency(code: "KRW"))
                     .monospacedDigit()
-                    .frame(maxWidth: 44)
+                    .frame(maxWidth: 72)
             } minimal: {
                 Image(systemName: "car")
                     .accessibilityLabel("Taxi ride")
