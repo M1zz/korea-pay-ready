@@ -5,6 +5,7 @@ struct PrepareView: View {
     @State private var guide: Guide?
     @State private var loadError: String?
     @State private var isShowingOnboarding = false
+    @AppStorage("hasLearnedSwipe") private var hasLearnedSwipe = false
 
     var body: some View {
         NavigationStack {
@@ -36,20 +37,27 @@ struct PrepareView: View {
                         total: sections.flatMap(\.items).count
                     )
                 }
+                if !hasLearnedSwipe {
+                    Section {
+                        SwipeHintCard { hasLearnedSwipe = true }
+                    }
+                }
                 ForEach(sections) { section in
                     Section {
                         ForEach(section.items) { item in
-                            ChecklistRow(
-                                item: item,
-                                isChecked: profileStore.checkedItemIDs.contains(item.id)
-                            ) {
-                                profileStore.toggle(itemID: item.id)
-                            }
+                            row(for: item)
                         }
                     } header: {
                         Label(section.title.resolved(), systemImage: section.systemImage)
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                            .textCase(nil)
                     }
                 }
+            }
+            .animation(.snappy, value: hasLearnedSwipe)
+            .sensoryFeedback(trigger: profileStore.checkedItemIDs.count) { old, new in
+                new > old ? .success : nil
             }
         } else if let loadError {
             ContentUnavailableView(
@@ -59,6 +67,31 @@ struct PrepareView: View {
             )
         } else {
             ProgressView()
+        }
+    }
+
+    /// One line per item; details open on tap, swipe right to check it off.
+    private func row(for item: GuideItem) -> some View {
+        let isChecked = profileStore.checkedItemIDs.contains(item.id)
+        return NavigationLink {
+            GuideItemDetailView(item: item)
+        } label: {
+            ChecklistRow(title: item.title.resolved(), isChecked: isChecked)
+        }
+        .accessibilityIdentifier("checklist.\(item.id)")
+        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+            Button {
+                hasLearnedSwipe = true
+                profileStore.toggle(itemID: item.id)
+            } label: {
+                if isChecked {
+                    Label("Undo", systemImage: "arrow.uturn.backward")
+                } else {
+                    Label("Done", systemImage: "checkmark")
+                }
+            }
+            .tint(isChecked ? .gray : .green)
+            .accessibilityIdentifier("checklist.swipeAction")
         }
     }
 
@@ -107,7 +140,7 @@ private struct ProfileSummary: View {
 }
 
 /// Why an item is in this checklist, when it is only for some travelers.
-private struct AudienceTags: View {
+struct AudienceTags: View {
     let appliesTo: Applicability?
 
     var body: some View {
@@ -116,18 +149,18 @@ private struct AudienceTags: View {
                 "For travelers from \(codes.map(ProfileText.countryName).formatted(.list(type: .or)))",
                 systemImage: "person.2"
             )
-            .font(.caption)
+            .font(.subheadline)
             .foregroundStyle(Color.accentColor)
         }
         if let brands = appliesTo?.cardBrands, !brands.isEmpty {
             Label("For \(ProfileText.brandList(Set(brands), joiner: .or)) cards", systemImage: "creditcard")
-                .font(.caption)
+                .font(.subheadline)
                 .foregroundStyle(Color.accentColor)
         }
     }
 }
 
-private enum ProfileText {
+enum ProfileText {
     /// "US" -> 🇺🇸
     static func flag(_ regionCode: String) -> String {
         String(String.UnicodeScalarView(regionCode.uppercased().unicodeScalars.compactMap {
@@ -166,98 +199,101 @@ private struct ProgressHeader: View {
 }
 
 private struct ChecklistRow: View {
-    let item: GuideItem
+    let title: String
     let isChecked: Bool
-    let onToggle: () -> Void
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Button(action: onToggle) {
-                Image(systemName: isChecked ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
-                    .foregroundStyle(isChecked ? Color.accentColor : .secondary)
-                    .frame(width: 32, height: 32)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(item.title.resolved())
-            .accessibilityValue(isChecked ? Text("Done") : Text("Not done"))
-            .accessibilityHint(isChecked ? "Marks this item as not done" : "Marks this item as done")
-
-            VStack(alignment: .leading, spacing: 6) {
-                Text(item.title.resolved())
-                    .font(.body.weight(.semibold))
-                    .strikethrough(isChecked, color: .secondary)
-                Text(item.body.resolved())
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                if let steps = item.steps, !steps.isEmpty {
-                    StepsDisclosure(steps: steps)
-                }
-                AudienceTags(appliesTo: item.appliesTo)
-                VerificationLabel(lastVerified: item.lastVerified)
-                if let url = item.sourceURL {
-                    Link("Source", destination: url)
-                        .font(.caption)
-                }
+        HStack(spacing: 12) {
+            Text(title)
+                .font(.body.weight(.medium))
+                .foregroundStyle(isChecked ? .secondary : .primary)
+                .strikethrough(isChecked, color: .secondary)
+            Spacer(minLength: 0)
+            if isChecked {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(.green)
+                    .accessibilityHidden(true)
             }
         }
-        // Several controls share one list row: borderless keeps each tap on its own control.
-        .buttonStyle(.borderless)
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(isChecked ? Text("Done") : Text("Not done"))
     }
 }
 
-/// Numbered how-to steps, folded so the checklist stays easy to scan.
-private struct StepsDisclosure: View {
-    let steps: [LocalizedText]
-    @State private var isExpanded = false
+/// First-run coach: a tiny row slides right to show the gesture.
+private struct SwipeHintCard: View {
+    let onDismiss: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isSlid = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Button {
-                withAnimation(.snappy) { isExpanded.toggle() }
-            } label: {
-                HStack(spacing: 4) {
-                    Text(isExpanded ? "Hide steps" : "Show \(steps.count) steps")
-                    Image(systemName: "chevron.down")
-                        .rotationEffect(.degrees(isExpanded ? 180 : 0))
-                        .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Swipe right to check off")
+                        .font(.headline)
+                    Text("Tap an item to see the details.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
-                .font(.subheadline.weight(.medium))
+                Spacer()
+                Button("Got it", action: onDismiss)
+                    .font(.subheadline.weight(.semibold))
+                    .buttonStyle(.borderless)
             }
 
-            if isExpanded {
-                ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text("\(index + 1)")
-                            .font(.caption.weight(.bold))
+            ZStack(alignment: .leading) {
+                Color.green
+                    .overlay(alignment: .leading) {
+                        Image(systemName: "checkmark")
+                            .font(.title3.bold())
                             .foregroundStyle(.white)
-                            .frame(width: 20, height: 20)
-                            .background(Circle().fill(Color.accentColor))
-                            .accessibilityHidden(true)
-                        Text(step.resolved())
-                            .font(.subheadline)
-                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.leading, 22)
                     }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Step \(index + 1): \(step.resolved())")
+                HStack(spacing: 10) {
+                    Image(systemName: "hand.point.up.left.fill")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                    Capsule()
+                        .fill(.secondary.opacity(0.4))
+                        .frame(width: 130, height: 10)
+                    Spacer()
+                }
+                .padding(.horizontal, 14)
+                .frame(maxHeight: .infinity)
+                .background(Color(.systemBackground))
+                .offset(x: isSlid ? 68 : 0)
+            }
+            .frame(height: 48)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .accessibilityHidden(true)
+        }
+        .padding(.vertical, 4)
+        .onAppear {
+            if reduceMotion {
+                isSlid = true
+            } else {
+                withAnimation(.easeInOut(duration: 0.9).delay(0.4).repeatForever(autoreverses: true)) {
+                    isSlid = true
                 }
             }
         }
     }
 }
 
-private struct VerificationLabel: View {
+struct VerificationLabel: View {
     let lastVerified: String?
 
     var body: some View {
         if let lastVerified {
             Label("Last verified \(lastVerified)", systemImage: "checkmark.seal")
-                .font(.caption)
+                .font(.subheadline)
                 .foregroundStyle(.secondary)
         } else {
             Label("Not verified yet", systemImage: "exclamationmark.circle")
-                .font(.caption)
+                .font(.subheadline)
                 .foregroundStyle(.orange)
         }
     }
