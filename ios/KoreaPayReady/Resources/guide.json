@@ -4,88 +4,216 @@
   "sections": [
     {
       "id": "arrival",
-      "title": { "en": "Arrival day" },
+      "title": {
+        "en": "Arrival day",
+        "zh-Hans": "抵达当天",
+        "ja": "到着日"
+      },
       "systemImage": "airplane.arrival",
       "items": [
         {
           "id": "arrival-to-city",
-          "title": { "en": "Get from Incheon Airport into Seoul" },
-          "body": { "en": "The AREX Express to Seoul Station is about ₩13,000 and takes a foreign card. The All-stop train is cheaper, about ₩4,750–5,350, but you pay with a T-money card." },
+          "title": {
+            "en": "Get from Incheon Airport into Seoul",
+            "zh-Hans": "从仁川机场进入首尔市区",
+            "ja": "仁川空港からソウル市内へ"
+          },
+          "body": {
+            "en": "The AREX Express to Seoul Station is about ₩13,000 and takes a foreign card. The All-stop train is cheaper, about ₩4,750–5,350, but you pay with a T-money card.",
+            "zh-Hans": "机场铁路直达列车到首尔站约 ₩13,000，可以用境外卡购票。普通列车更便宜，约 ₩4,750–5,350，但需要用 T-money 卡支付。",
+            "ja": "空港鉄道(AREX)の直通列車はソウル駅まで約 ₩13,000 で、海外カードで買えます。各駅停車は約 ₩4,750–5,350 と安いですが、T-money カードで払います。"
+          },
           "appliesTo": null,
           "lastVerified": null,
           "sourceURL": "https://www.arex.or.kr/main.do?lang=eng",
           "steps": [
-            { "en": "Follow the \"Airport Railroad\" signs down to B1." },
-            { "en": "Express: buy the ticket at the AREX machine. It has an English menu and takes Visa and Mastercard." },
-            { "en": "All-stop: tap a T-money card at the gate. Buy one at a convenience store on the arrivals floor first, with won cash." },
-            { "en": "A Climate Card can't be used to board at the airport. It only lets you get off there when you leave." }
+            {
+              "en": "Follow the \"Airport Railroad\" signs down to B1.",
+              "zh-Hans": "跟着“Airport Railroad（机场铁路）”指示牌下到 B1 层。",
+              "ja": "「Airport Railroad(空港鉄道)」の案内に従って地下1階へ。"
+            },
+            {
+              "en": "Express: buy the ticket at the AREX machine. It has an English menu and takes Visa and Mastercard.",
+              "zh-Hans": "直达列车：在 AREX 售票机买票，有英文菜单，可用 Visa 和 Mastercard。",
+              "ja": "直通列車:AREX の券売機で購入。英語メニューがあり、Visa と Mastercard が使えます。"
+            },
+            {
+              "en": "All-stop: tap a T-money card at the gate. Buy one at a convenience store on the arrivals floor first, with won cash.",
+              "zh-Hans": "普通列车：在闸机刷 T-money 卡。先在到达层的便利店用韩元现金买一张。",
+              "ja": "各駅停車:改札で T-money カードをタッチ。先に到着ロビー階のコンビニで、ウォン現金で買っておきます。"
+            },
+            {
+              "en": "A Climate Card can't be used to board at the airport. It only lets you get off there when you leave.",
+              "zh-Hans": "气候同行卡不能在机场站进站，只能在离开韩国时坐到机场出站。",
+              "ja": "気候同行カードは空港駅からは乗れません。帰国時に空港で降りるときだけ使えます。"
+            }
           ]
         },
         {
           "id": "arrival-cash",
-          "title": { "en": "Change only a little money at the airport" },
-          "body": { "en": "Airport exchange rates are usually a few percent worse than in town. Change just enough for the first day, for example ₩50,000, and the rest in the city." },
+          "title": {
+            "en": "Change only a little money at the airport",
+            "zh-Hans": "在机场只换一点钱",
+            "ja": "空港での両替は少しだけ"
+          },
+          "body": {
+            "en": "Airport exchange rates are usually a few percent worse than in town. Change just enough for the first day, for example ₩50,000, and the rest in the city.",
+            "zh-Hans": "机场汇率通常比市区差几个百分点。只换第一天够用的钱，比如 ₩50,000，其余到市区再换。",
+            "ja": "空港の両替レートは市内より数パーセント悪いのが普通です。初日の分、例えば ₩50,000 だけ両替し、残りは市内で。"
+          },
           "appliesTo": null,
           "lastVerified": null,
           "sourceURL": "https://www.haniseoul.com/travels/korea/currency-exchange-korea",
           "steps": [
-            { "en": "At the airport: change enough for a T-money card, the first top-up and a meal." },
-            { "en": "In town: the private exchange booths in Myeong-dong, near the Chinese Embassy, often give the best rate." },
-            { "en": "Compare the posted rates at two or three booths before you change. Bring your passport." }
+            {
+              "en": "At the airport: change enough for a T-money card, the first top-up and a meal.",
+              "zh-Hans": "在机场：换够买 T-money 卡、第一次充值和一顿饭的钱。",
+              "ja": "空港では:T-money カード代、最初のチャージ、食事1回分を両替。"
+            },
+            {
+              "en": "In town: the private exchange booths in Myeong-dong, near the Chinese Embassy, often give the best rate.",
+              "zh-Hans": "在市区：明洞中国大使馆附近的私人换钱所汇率通常最好。",
+              "ja": "市内では:明洞の中国大使館近くにある民間両替所のレートが良いことが多いです。"
+            },
+            {
+              "en": "Compare the posted rates at two or three booths before you change. Bring your passport.",
+              "zh-Hans": "换钱前比较两三家的牌价，记得带护照。",
+              "ja": "両替前に2〜3軒のレート表示を比べましょう。パスポートを持参。"
+            }
           ]
         }
       ]
     },
     {
       "id": "transit",
-      "title": { "en": "Subway & bus" },
+      "title": {
+        "en": "Subway & bus",
+        "zh-Hans": "地铁和公交",
+        "ja": "地下鉄・バス"
+      },
       "systemImage": "tram",
       "items": [
         {
           "id": "transit-climate-card",
-          "title": { "en": "Buy a Climate Card pass with your own card" },
-          "body": { "en": "Unlimited Seoul subway and Seoul buses. 1 day ₩5,000, 2 days ₩8,000, 3 days ₩10,000, 5 days ₩15,000, 7 days ₩20,000, plus ₩3,000 once for the card." },
+          "title": {
+            "en": "Buy a Climate Card pass with your own card",
+            "zh-Hans": "用自己的卡买气候同行卡",
+            "ja": "自分のカードで気候同行カードを買う"
+          },
+          "body": {
+            "en": "Unlimited Seoul subway and Seoul buses. 1 day ₩5,000, 2 days ₩8,000, 3 days ₩10,000, 5 days ₩15,000, 7 days ₩20,000, plus ₩3,000 once for the card.",
+            "zh-Hans": "首尔地铁和首尔公交不限次乘坐。1 天 ₩5,000、2 天 ₩8,000、3 天 ₩10,000、5 天 ₩15,000、7 天 ₩20,000，另需一次性支付卡费 ₩3,000。",
+            "ja": "ソウルの地下鉄とソウルのバスが乗り放題。1日 ₩5,000、2日 ₩8,000、3日 ₩10,000、5日 ₩15,000、7日 ₩20,000。別にカード代 ₩3,000(初回のみ)。"
+          },
           "appliesTo": null,
           "lastVerified": "2026-12-11",
           "sourceURL": "https://english.seoul.go.kr/policy/transportation/climate-card/",
           "steps": [
-            { "en": "At a Line 1–8 station, find a new card machine with the Visa and Mastercard logos. There are 440 of them at 273 stations." },
-            { "en": "Choose the Climate Card short-term pass and the number of days. Pay with your card; a service fee of about 3.7% is added." },
-            { "en": "It does not cover the Sinbundang Line, GTX, airport buses, express buses or stations outside Seoul." },
-            { "en": "Leaving Korea: you can ride to Incheon Airport and get off there, but you can't board at the airport." }
+            {
+              "en": "At a Line 1–8 station, find a new card machine with the Visa and Mastercard logos. There are 440 of them at 273 stations.",
+              "zh-Hans": "在 1–8 号线车站找贴有 Visa 和 Mastercard 标志的新售卡机，共 273 个站 440 台。",
+              "ja": "1〜8号線の駅で、Visa と Mastercard のロゴがある新しい券売機を探します。273駅に440台あります。"
+            },
+            {
+              "en": "Choose the Climate Card short-term pass and the number of days. Pay with your card; a service fee of about 3.7% is added.",
+              "zh-Hans": "选择气候同行卡短期券和天数，用卡支付，会加收约 3.7% 的手续费。",
+              "ja": "気候同行カードの短期券と日数を選び、カードで支払います。約3.7%の手数料がかかります。"
+            },
+            {
+              "en": "It does not cover the Sinbundang Line, GTX, airport buses, express buses or stations outside Seoul.",
+              "zh-Hans": "不包括新盆唐线、GTX、机场巴士、快速巴士以及首尔以外的车站。",
+              "ja": "新盆唐線、GTX、空港バス、急行バス、ソウル市外の駅は対象外です。"
+            },
+            {
+              "en": "Leaving Korea: you can ride to Incheon Airport and get off there, but you can't board at the airport.",
+              "zh-Hans": "离开韩国时：可以坐到仁川机场出站，但不能从机场进站。",
+              "ja": "帰国時:仁川空港まで乗って降りることはできますが、空港からは乗れません。"
+            }
           ]
         },
         {
           "id": "transit-fares",
-          "title": { "en": "Know what one ride costs" },
-          "body": { "en": "With a transit card a subway ride is ₩1,550 for the first 10 km. A single-journey ticket is ₩1,650 plus a ₩500 deposit." },
+          "title": {
+            "en": "Know what one ride costs",
+            "zh-Hans": "了解坐一次要多少钱",
+            "ja": "1回の運賃を知っておく"
+          },
+          "body": {
+            "en": "With a transit card a subway ride is ₩1,550 for the first 10 km. A single-journey ticket is ₩1,650 plus a ₩500 deposit.",
+            "zh-Hans": "用交通卡坐地铁，10 公里以内 ₩1,550。单程票 ₩1,650，另付 ₩500 押金。",
+            "ja": "交通カードなら地下鉄は10kmまで ₩1,550。1回用乗車券は ₩1,650 に保証金 ₩500 が加わります。"
+          },
           "appliesTo": null,
           "lastVerified": null,
           "sourceURL": "https://koreasorted.com/public-transportation-korea-cost/",
           "steps": [
-            { "en": "Longer trips add ₩100 for every 5 km after the first 10 km." },
-            { "en": "With a card, changing between subway and bus within 30 minutes is free or cheap. Single tickets get no transfer discount." },
-            { "en": "With a single ticket, put it in the deposit refund machine at your exit station to get ₩500 back." },
-            { "en": "Example: four rides a day cost about ₩6,200 with a card, so a 1-day Climate Card at ₩5,000 pays off." }
+            {
+              "en": "Longer trips add ₩100 for every 5 km after the first 10 km.",
+              "zh-Hans": "超过 10 公里后，每 5 公里加 ₩100。",
+              "ja": "10kmを超えると5kmごとに ₩100 加算。"
+            },
+            {
+              "en": "With a card, changing between subway and bus within 30 minutes is free or cheap. Single tickets get no transfer discount.",
+              "zh-Hans": "用卡在 30 分钟内换乘地铁和公交免费或很便宜。单程票没有换乘优惠。",
+              "ja": "カードなら30分以内の地下鉄・バスの乗り換えは無料か割安。1回用乗車券は乗り換え割引なし。"
+            },
+            {
+              "en": "With a single ticket, put it in the deposit refund machine at your exit station to get ₩500 back.",
+              "zh-Hans": "用单程票的话，在出站的车站把票插进押金退还机，可退回 ₩500。",
+              "ja": "1回用乗車券は、降りた駅の保証金返却機に入れると ₩500 が戻ります。"
+            },
+            {
+              "en": "Example: four rides a day cost about ₩6,200 with a card, so a 1-day Climate Card at ₩5,000 pays off.",
+              "zh-Hans": "例：一天坐 4 次用卡约 ₩6,200，所以 ₩5,000 的 1 天气候同行卡更划算。",
+              "ja": "例:1日4回乗るとカードで約 ₩6,200。₩5,000 の気候同行カード1日券の方がお得です。"
+            }
           ]
         },
         {
           "id": "transit-tmoney",
-          "title": { "en": "Get a T-money card and top it up with cash" },
-          "body": { "en": "The card costs ₩3,000–5,000 depending on the design. It works on the subway, buses and in many taxis and convenience stores." },
+          "title": {
+            "en": "Get a T-money card and top it up with cash",
+            "zh-Hans": "买一张 T-money 卡，用现金充值",
+            "ja": "T-money カードを買って現金でチャージ"
+          },
+          "body": {
+            "en": "The card costs ₩3,000–5,000 depending on the design. It works on the subway, buses and in many taxis and convenience stores.",
+            "zh-Hans": "卡费 ₩3,000–5,000，视款式而定。地铁、公交以及很多出租车和便利店都能用。",
+            "ja": "カード代はデザインにより ₩3,000–5,000。地下鉄、バス、多くのタクシーやコンビニで使えます。"
+          },
           "appliesTo": null,
           "lastVerified": "2026-12-11",
           "sourceURL": "https://eng-itour.incheon.go.kr/cmn/board/BBSMSTR_000000000080/5862bbsDetail.do",
           "steps": [
-            { "en": "Buy it at CU, GS25 or 7-Eleven, including on the airport arrivals floor." },
-            { "en": "To top up, hand the card and won cash to the cashier and say \"T-money charge, please\" (티머니 충전해 주세요)." },
-            { "en": "Station machines also top up with cash. The new card machines sell Climate Cards and single tickets only." }
+            {
+              "en": "Buy it at CU, GS25 or 7-Eleven, including on the airport arrivals floor.",
+              "zh-Hans": "在 CU、GS25 或 7-Eleven 购买，机场到达层也有。",
+              "ja": "CU、GS25、セブンイレブンで買えます。空港の到着ロビー階にもあります。"
+            },
+            {
+              "en": "To top up, hand the card and won cash to the cashier and say \"T-money charge, please\" (티머니 충전해 주세요).",
+              "zh-Hans": "充值时把卡和韩元现金交给店员，说“T-money charge, please”（티머니 충전해 주세요）。",
+              "ja": "チャージはカードとウォン現金をレジに渡し、「T-money charge, please」(티머니 충전해 주세요)と伝えます。"
+            },
+            {
+              "en": "Station machines also top up with cash. The new card machines sell Climate Cards and single tickets only.",
+              "zh-Hans": "车站的机器也能用现金充值。新的刷卡售票机只卖气候同行卡和单程票。",
+              "ja": "駅の機械でも現金でチャージできます。新しいカード対応券売機は気候同行カードと1回用乗車券のみです。"
+            }
           ]
         },
         {
           "id": "transit-no-tap",
-          "title": { "en": "You can't tap your own card at the gate yet" },
-          "body": { "en": "Subway gates and Seoul buses don't accept overseas cards directly. Tapping a foreign card is planned for Seoul city buses from 2027." },
+          "title": {
+            "en": "You can't tap your own card at the gate yet",
+            "zh-Hans": "闸机还不能直接刷境外卡",
+            "ja": "改札ではまだ自分のカードをタッチできません"
+          },
+          "body": {
+            "en": "Subway gates and Seoul buses don't accept overseas cards directly. Tapping a foreign card is planned for Seoul city buses from 2027.",
+            "zh-Hans": "地铁闸机和首尔公交还不能直接刷境外卡。首尔市内公交计划从 2027 年起支持刷境外卡。",
+            "ja": "地下鉄の改札やソウルのバスでは海外カードを直接使えません。ソウルの市内バスでは2027年から対応予定です。"
+          },
           "appliesTo": null,
           "lastVerified": "2026-12-11",
           "sourceURL": "https://www.koreaherald.com/article/10878189"
@@ -94,34 +222,74 @@
     },
     {
       "id": "intercityRail",
-      "title": { "en": "KTX & intercity bus" },
+      "title": {
+        "en": "KTX & intercity bus",
+        "zh-Hans": "KTX 和长途巴士",
+        "ja": "KTX・高速バス"
+      },
       "systemImage": "train.side.front.car",
       "items": [
         {
           "id": "rail-fare-example",
-          "title": { "en": "Expect about ₩54,400 from Seoul to Busan" },
-          "body": { "en": "KTX fares fell about 10% when KTX and SRT merged on 1 September 2026. Seoul to Busan in standard class went from ₩59,800 to ₩54,400. Older guides still show the old price." },
+          "title": {
+            "en": "Expect about ₩54,400 from Seoul to Busan",
+            "zh-Hans": "首尔到釜山约 ₩54,400",
+            "ja": "ソウル→釜山は約 ₩54,400"
+          },
+          "body": {
+            "en": "KTX fares fell about 10% when KTX and SRT merged on 1 September 2026. Seoul to Busan in standard class went from ₩59,800 to ₩54,400. Older guides still show the old price.",
+            "zh-Hans": "2026 年 9 月 1 日 KTX 与 SRT 合并后票价降了约 10%。首尔到釜山普通座从 ₩59,800 降到 ₩54,400。旧攻略里还是老价格。",
+            "ja": "2026年9月1日に KTX と SRT が統合され、運賃が約10%下がりました。ソウル→釜山の一般席は ₩59,800 から ₩54,400 に。古いガイドは旧料金のままです。"
+          },
           "appliesTo": null,
           "lastVerified": "2026-12-11",
           "sourceURL": "https://en.sedaily.com/finance/2026/08/05/korail-to-merge-ktx-and-srt-on-sept-1-cutting-fares-10"
         },
         {
           "id": "rail-korail-site",
-          "title": { "en": "Book KTX on Korail's English site" },
-          "body": { "en": "Korail's site for foreign visitors is in English and takes overseas credit cards. Book before you fly for weekends and holidays." },
+          "title": {
+            "en": "Book KTX on Korail's English site",
+            "zh-Hans": "在 Korail 英文网站订 KTX",
+            "ja": "KTX は Korail の英語サイトで予約"
+          },
+          "body": {
+            "en": "Korail's site for foreign visitors is in English and takes overseas credit cards. Book before you fly for weekends and holidays.",
+            "zh-Hans": "Korail 面向外国游客的网站有英文，可用境外信用卡。周末和节假日最好出发前订好。",
+            "ja": "Korail の外国人向けサイトは英語で、海外クレジットカードが使えます。週末や祝日は出発前に予約を。"
+          },
           "appliesTo": null,
           "lastVerified": null,
           "sourceURL": "https://www.letskorail.com",
           "steps": [
-            { "en": "Open letskorail.com and choose English." },
-            { "en": "Enter your name exactly as in your passport." },
-            { "en": "Pay with your card. If it is declined, try another card at home, not at the station." }
+            {
+              "en": "Open letskorail.com and choose English.",
+              "zh-Hans": "打开 letskorail.com，选择英文。",
+              "ja": "letskorail.com を開き、English を選びます。"
+            },
+            {
+              "en": "Enter your name exactly as in your passport.",
+              "zh-Hans": "姓名要和护照上完全一致。",
+              "ja": "名前はパスポートの表記どおりに入力。"
+            },
+            {
+              "en": "Pay with your card. If it is declined, try another card at home, not at the station.",
+              "zh-Hans": "用卡支付。如果被拒，出发前在家换一张卡试，不要等到车站。",
+              "ja": "カードで支払い。通らなければ、駅ではなく出発前に別のカードで試しましょう。"
+            }
           ]
         },
         {
           "id": "rail-korail-pass",
-          "title": { "en": "Consider the Korail Pass for many train trips" },
-          "body": { "en": "The Korail Pass is only for foreign visitors. You need a valid passport and a credit card to buy it. Compare it with single tickets: two Seoul–Busan round trips already cost about ₩217,600." },
+          "title": {
+            "en": "Consider the Korail Pass for many train trips",
+            "zh-Hans": "坐火车多的话可以考虑 Korail Pass",
+            "ja": "列車移動が多いなら Korail Pass も検討"
+          },
+          "body": {
+            "en": "The Korail Pass is only for foreign visitors. You need a valid passport and a credit card to buy it. Compare it with single tickets: two Seoul–Busan round trips already cost about ₩217,600.",
+            "zh-Hans": "Korail Pass 仅限外国游客，购买需要有效护照和信用卡。和单程票比一比：首尔–釜山往返两次就要约 ₩217,600。",
+            "ja": "Korail Pass は外国人旅行者専用で、有効なパスポートとクレジットカードが必要です。普通乗車券と比べてみましょう:ソウル–釜山の往復2回で約 ₩217,600 です。"
+          },
           "appliesTo": null,
           "lastVerified": null,
           "sourceURL": "https://www.letskorail.com"
@@ -130,127 +298,301 @@
     },
     {
       "id": "delivery",
-      "title": { "en": "Food delivery" },
+      "title": {
+        "en": "Food delivery",
+        "zh-Hans": "外卖",
+        "ja": "フードデリバリー"
+      },
       "systemImage": "takeoutbag.and.cup.and.straw",
       "items": [
         {
           "id": "delivery-baemin",
-          "title": { "en": "Try Baemin, keep Shuttle as a backup" },
-          "body": { "en": "Recent reports say Baemin lets you verify an overseas phone number by text and pay with a foreign card, including through Apple Pay. Reports disagree, so test it on day one." },
+          "title": {
+            "en": "Try Baemin, keep Shuttle as a backup",
+            "zh-Hans": "先试 Baemin，Shuttle 作备选",
+            "ja": "まず Baemin、だめなら Shuttle"
+          },
+          "body": {
+            "en": "Recent reports say Baemin lets you verify an overseas phone number by text and pay with a foreign card, including through Apple Pay. Reports disagree, so test it on day one.",
+            "zh-Hans": "最近有报道称 Baemin 可以用境外手机号短信验证，并用境外卡（包括 Apple Pay）付款。说法不一，第一天就试一下。",
+            "ja": "最近の情報では、Baemin は海外の電話番号を SMS で認証でき、海外カード(Apple Pay 含む)で払えるとのこと。情報が分かれているので初日に試しましょう。"
+          },
           "appliesTo": null,
           "lastVerified": null,
           "sourceURL": "https://koreasorted.com/food-delivery-korea-foreigners/",
           "steps": [
-            { "en": "Install Baemin (배달의민족) before you fly and try signing up with your own phone number." },
-            { "en": "Enter your hotel address in Korean; copy it from your booking confirmation." },
-            { "en": "If Baemin fails, Shuttle works without a Korean number. It mainly covers Itaewon, Gangnam and Hongdae." }
+            {
+              "en": "Install Baemin (배달의민족) before you fly and try signing up with your own phone number.",
+              "zh-Hans": "出发前安装 Baemin（배달의민족），试着用自己的手机号注册。",
+              "ja": "出発前に Baemin(배달의민족)を入れ、自分の電話番号で登録を試します。"
+            },
+            {
+              "en": "Enter your hotel address in Korean; copy it from your booking confirmation.",
+              "zh-Hans": "用韩文填写酒店地址，可以从预订确认单里复制。",
+              "ja": "ホテルの住所は韓国語で。予約確認メールからコピーできます。"
+            },
+            {
+              "en": "If Baemin fails, Shuttle works without a Korean number. It mainly covers Itaewon, Gangnam and Hongdae.",
+              "zh-Hans": "Baemin 不行的话，Shuttle 不需要韩国手机号，主要覆盖梨泰院、江南和弘大。",
+              "ja": "Baemin がだめなら Shuttle は韓国の番号なしで使えます。主に梨泰院、江南、弘大が対象です。"
+            }
           ]
         }
       ]
     },
     {
       "id": "taxi",
-      "title": { "en": "Taxi" },
+      "title": {
+        "en": "Taxi",
+        "zh-Hans": "出租车",
+        "ja": "タクシー"
+      },
       "systemImage": "car",
       "items": [
         {
           "id": "taxi-kride",
-          "title": { "en": "Install k.ride before you land" },
-          "body": { "en": "k.ride is Kakao Mobility's taxi app for visitors. It calls the same taxis as Kakao T and charges your overseas card or Alipay+ automatically." },
+          "title": {
+            "en": "Install k.ride before you land",
+            "zh-Hans": "落地前装好 k.ride",
+            "ja": "到着前に k.ride を入れておく"
+          },
+          "body": {
+            "en": "k.ride is Kakao Mobility's taxi app for visitors. It calls the same taxis as Kakao T and charges your overseas card or Alipay+ automatically.",
+            "zh-Hans": "k.ride 是 Kakao Mobility 面向游客的打车 App，叫的是和 Kakao T 一样的出租车，自动从境外卡或 Alipay+ 扣款。",
+            "ja": "k.ride はカカオモビリティの旅行者向けタクシーアプリ。Kakao T と同じタクシーを呼び、海外カードや Alipay+ で自動決済します。"
+          },
           "appliesTo": null,
           "lastVerified": "2026-12-11",
           "sourceURL": "https://kride.kakaomobility.com/",
           "steps": [
-            { "en": "Sign up with Google, Apple or email. No Korean phone number needed." },
-            { "en": "Add your overseas card or Alipay+ in the app." },
-            { "en": "Type the destination in English, or paste the Korean address from your hotel booking." },
-            { "en": "A service fee is added on top of the meter fare, so a ₩10,000 ride costs a little more in the app." }
+            {
+              "en": "Sign up with Google, Apple or email. No Korean phone number needed.",
+              "zh-Hans": "用 Google、Apple 或邮箱注册，不需要韩国手机号。",
+              "ja": "Google、Apple、メールで登録。韓国の電話番号は不要です。"
+            },
+            {
+              "en": "Add your overseas card or Alipay+ in the app.",
+              "zh-Hans": "在 App 里绑定境外卡或 Alipay+。",
+              "ja": "アプリで海外カードか Alipay+ を登録します。"
+            },
+            {
+              "en": "Type the destination in English, or paste the Korean address from your hotel booking.",
+              "zh-Hans": "用英文输入目的地，或粘贴酒店预订里的韩文地址。",
+              "ja": "目的地は英語で入力するか、ホテル予約の韓国語住所を貼り付けます。"
+            },
+            {
+              "en": "A service fee is added on top of the meter fare, so a ₩10,000 ride costs a little more in the app.",
+              "zh-Hans": "计价器车费之外还要加服务费，所以 ₩10,000 的车程在 App 里会稍贵一些。",
+              "ja": "メーター料金に手数料が加わるので、₩10,000 の乗車ならアプリでは少し高くなります。"
+            }
           ]
         },
         {
           "id": "taxi-meter",
-          "title": { "en": "Know how the meter counts" },
-          "body": { "en": "A standard Seoul taxi starts at ₩4,800 for the first 1.6 km, then adds ₩100 every 131 m, or every 30 seconds in slow traffic." },
+          "title": {
+            "en": "Know how the meter counts",
+            "zh-Hans": "了解计价器怎么算",
+            "ja": "メーターの計算方法を知っておく"
+          },
+          "body": {
+            "en": "A standard Seoul taxi starts at ₩4,800 for the first 1.6 km, then adds ₩100 every 131 m, or every 30 seconds in slow traffic.",
+            "zh-Hans": "首尔普通出租车起步价 ₩4,800（1.6 公里），之后每 131 米加 ₩100，堵车慢行时每 30 秒加 ₩100。",
+            "ja": "ソウルの一般タクシーは初乗り1.6kmまで ₩4,800、以降131mごとに ₩100、渋滞時は30秒ごとに ₩100 加算されます。"
+          },
           "appliesTo": null,
           "lastVerified": "2026-12-11",
           "sourceURL": "https://news.seoul.go.kr/traffic/archives/1659",
           "steps": [
-            { "en": "Example: 5 km in moving traffic is ₩4,800 + 26 × ₩100 = ₩7,400." },
-            { "en": "The same ride between 11 pm and 2 am is 40% more, about ₩10,400. From 10 to 11 pm and 2 to 4 am it is 20% more." },
-            { "en": "Leaving Seoul adds 20%. Night and leaving Seoul together add up to 60%." },
-            { "en": "Use the Taxi tab to see a fair range before you ride and the meter estimate while you ride." }
+            {
+              "en": "Example: 5 km in moving traffic is ₩4,800 + 26 × ₩100 = ₩7,400.",
+              "zh-Hans": "例：路况顺畅时 5 公里是 ₩4,800 + 26 × ₩100 = ₩7,400。",
+              "ja": "例:流れている道で5kmなら ₩4,800 + 26 × ₩100 = ₩7,400。"
+            },
+            {
+              "en": "The same ride between 11 pm and 2 am is 40% more, about ₩10,400. From 10 to 11 pm and 2 to 4 am it is 20% more.",
+              "zh-Hans": "同样的路程在晚上 11 点到凌晨 2 点贵 40%，约 ₩10,400。晚上 10–11 点和凌晨 2–4 点贵 20%。",
+              "ja": "同じ距離でも23時〜2時は40%増しで約 ₩10,400。22〜23時と2〜4時は20%増しです。"
+            },
+            {
+              "en": "Leaving Seoul adds 20%. Night and leaving Seoul together add up to 60%.",
+              "zh-Hans": "开出首尔加 20%。深夜加出城最多合计加 60%。",
+              "ja": "ソウル市外へ出ると20%増し。深夜と市外が重なると最大60%増しです。"
+            },
+            {
+              "en": "Use the Taxi tab to see a fair range before you ride and the meter estimate while you ride.",
+              "zh-Hans": "用“出租车”页面，上车前看合理车费范围，乘车时看计价估算。",
+              "ja": "「タクシー」タブで、乗る前に適正料金の幅を、乗車中はメーターの目安を確認できます。"
+            }
           ]
         },
         {
           "id": "taxi-receipt",
-          "title": { "en": "Ask for a receipt and report overcharging" },
-          "body": { "en": "Seoul taxi receipts show the fare, times and any surcharge in English. Keep the receipt; it has the plate number." },
+          "title": {
+            "en": "Ask for a receipt and report overcharging",
+            "zh-Hans": "索要收据，被多收费就举报",
+            "ja": "領収書をもらい、ぼったくりは通報"
+          },
+          "body": {
+            "en": "Seoul taxi receipts show the fare, times and any surcharge in English. Keep the receipt; it has the plate number.",
+            "zh-Hans": "首尔出租车收据用英文写着车费、时间和加价情况。请保留收据，上面有车牌号。",
+            "ja": "ソウルのタクシーの領収書には料金、時刻、割増が英語で載っています。ナンバーも載っているので保管を。"
+          },
           "appliesTo": null,
           "lastVerified": "2026-12-11",
           "sourceURL": "https://english.seoul.go.kr/seoul-cracks-down-on-taxi-overcharging-of-foreigners-with-english-receipts-and-other-service-improvements/",
           "steps": [
-            { "en": "Say \"Receipt, please\" (영수증 주세요) before you get out." },
-            { "en": "Overcharged? Call the Dasan Call Center at 02-120, press 9, then 1 for English (9 am–6 pm)." },
-            { "en": "Or scan the complaint QR code inside the taxi. Have the date, plate number, start and end point ready." }
+            {
+              "en": "Say \"Receipt, please\" (영수증 주세요) before you get out.",
+              "zh-Hans": "下车前说“Receipt, please”（영수증 주세요）。",
+              "ja": "降りる前に「Receipt, please」(영수증 주세요)と言いましょう。"
+            },
+            {
+              "en": "Overcharged? Call the Dasan Call Center at 02-120, press 9, then 1 for English (9 am–6 pm).",
+              "zh-Hans": "被多收费？拨打茶山呼叫中心 02-120，按 9，再按 1 转英语服务（上午 9 点–下午 6 点）。",
+              "ja": "料金が高すぎたら?タサンコールセンター 02-120 に電話し、9、英語は1(9時〜18時)。"
+            },
+            {
+              "en": "Or scan the complaint QR code inside the taxi. Have the date, plate number, start and end point ready.",
+              "zh-Hans": "也可以扫车内的投诉二维码。准备好日期、车牌号、起点和终点。",
+              "ja": "車内の苦情受付 QR コードからも通報できます。日付、ナンバー、出発地と目的地を用意して。"
+            }
           ]
         }
       ]
     },
     {
       "id": "taxRefund",
-      "title": { "en": "Tax refund" },
+      "title": {
+        "en": "Tax refund",
+        "zh-Hans": "退税",
+        "ja": "免税・税金還付"
+      },
       "systemImage": "doc.text",
       "items": [
         {
           "id": "tax-refund-instant",
-          "title": { "en": "Get the tax back at the till" },
-          "body": { "en": "At Tax Free stores, a single purchase from ₩15,000 up to ₩1,000,000 gets the tax taken off right away, up to ₩5,000,000 for the whole trip." },
+          "title": {
+            "en": "Get the tax back at the till",
+            "zh-Hans": "在收银台直接退税",
+            "ja": "レジでその場で税金還付"
+          },
+          "body": {
+            "en": "At Tax Free stores, a single purchase from ₩15,000 up to ₩1,000,000 gets the tax taken off right away, up to ₩5,000,000 for the whole trip.",
+            "zh-Hans": "在 Tax Free 商店，单笔消费 ₩15,000 到 ₩1,000,000 可当场扣除税款，整个行程累计上限 ₩5,000,000。",
+            "ja": "Tax Free の店では、1回の購入が ₩15,000〜₩1,000,000 なら、その場で税金が引かれます。旅行全体で ₩5,000,000 まで。"
+          },
           "appliesTo": null,
           "lastVerified": "2026-12-11",
           "sourceURL": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765",
           "steps": [
-            { "en": "Look for the \"Tax Free\" or \"Tax Refund\" sign at the door or counter." },
-            { "en": "Hand over your physical passport before you pay. A photo or copy is not accepted." },
-            { "en": "Example: Olive Young Myeong-dong takes the tax off any purchase of ₩15,000 or more when you show your passport." },
-            { "en": "Bigger purchases: ask for a tax refund receipt and claim it at the airport or a city refund counter. Take the goods out of Korea within 3 months." }
+            {
+              "en": "Look for the \"Tax Free\" or \"Tax Refund\" sign at the door or counter.",
+              "zh-Hans": "在门口或柜台找“Tax Free”或“Tax Refund”标志。",
+              "ja": "入口やレジの「Tax Free」「Tax Refund」表示を探します。"
+            },
+            {
+              "en": "Hand over your physical passport before you pay. A photo or copy is not accepted.",
+              "zh-Hans": "付款前出示护照原件，照片或复印件不行。",
+              "ja": "支払い前にパスポート原本を出します。写真やコピーは不可です。"
+            },
+            {
+              "en": "Example: Olive Young Myeong-dong takes the tax off any purchase of ₩15,000 or more when you show your passport.",
+              "zh-Hans": "例：在明洞 Olive Young 消费 ₩15,000 以上，出示护照即可当场退税。",
+              "ja": "例:オリーブヤング明洞では ₩15,000 以上の購入でパスポートを見せると、その場で税金が引かれます。"
+            },
+            {
+              "en": "Bigger purchases: ask for a tax refund receipt and claim it at the airport or a city refund counter. Take the goods out of Korea within 3 months.",
+              "zh-Hans": "金额更大时：索要退税单，到机场或市区退税柜台办理。商品须在 3 个月内带出韩国。",
+              "ja": "高額の買い物は還付伝票をもらい、空港か市内の還付カウンターで手続き。商品は3か月以内に韓国から持ち出します。"
+            }
           ]
         }
       ]
     },
     {
       "id": "cash",
-      "title": { "en": "Cash & ATM" },
+      "title": {
+        "en": "Cash & ATM",
+        "zh-Hans": "现金和 ATM",
+        "ja": "現金・ATM"
+      },
       "systemImage": "banknote",
       "items": [
         {
           "id": "cash-markets",
-          "title": { "en": "Carry small notes for markets and street food" },
-          "body": { "en": "Many food stalls at Gwangjang and Namdaemun Market take cash only. Plan on about ₩50,000–80,000 in ₩1,000, ₩5,000 and ₩10,000 notes for a market day." },
+          "title": {
+            "en": "Carry small notes for markets and street food",
+            "zh-Hans": "逛市场、吃路边摊带点小面额现金",
+            "ja": "市場や屋台用に小額紙幣を"
+          },
+          "body": {
+            "en": "Many food stalls at Gwangjang and Namdaemun Market take cash only. Plan on about ₩50,000–80,000 in ₩1,000, ₩5,000 and ₩10,000 notes for a market day.",
+            "zh-Hans": "广藏市场和南大门市场的很多小吃摊只收现金。逛市场那天准备约 ₩50,000–80,000，换成 ₩1,000、₩5,000 和 ₩10,000 的小面额。",
+            "ja": "広蔵市場や南大門市場の屋台は現金のみの店が多いです。市場の日は ₩1,000・₩5,000・₩10,000 札で約 ₩50,000〜80,000 用意を。"
+          },
           "appliesTo": null,
           "lastVerified": null,
           "sourceURL": "https://deliveryspot.kr/en/guides/how-much-cash-to-carry-in-korea",
           "steps": [
-            { "en": "Look for a card terminal or a QR sticker before you order; ask if you don't see one." },
-            { "en": "Break big notes at a convenience store, not at a small stall." }
+            {
+              "en": "Look for a card terminal or a QR sticker before you order; ask if you don't see one.",
+              "zh-Hans": "点餐前看看有没有刷卡机或二维码贴纸，没看到就问一下。",
+              "ja": "注文前にカード端末や QR ステッカーがあるか確認し、なければ聞きましょう。"
+            },
+            {
+              "en": "Break big notes at a convenience store, not at a small stall.",
+              "zh-Hans": "大面额钞票去便利店找开，不要在小摊上找。",
+              "ja": "大きなお札は小さな屋台ではなくコンビニでくずしましょう。"
+            }
           ]
         },
         {
           "id": "cash-atm",
-          "title": { "en": "Withdraw at a Global ATM" },
-          "body": { "en": "Look for ATMs marked Global, including many in convenience stores. Expect a fee of about ₩3,600–4,000 per withdrawal plus your own bank's fee." },
+          "title": {
+            "en": "Withdraw at a Global ATM",
+            "zh-Hans": "在 Global ATM 取钱",
+            "ja": "Global ATM で引き出す"
+          },
+          "body": {
+            "en": "Look for ATMs marked Global, including many in convenience stores. Expect a fee of about ₩3,600–4,000 per withdrawal plus your own bank's fee.",
+            "zh-Hans": "找标有 Global 的 ATM，很多在便利店里。每次取款手续费约 ₩3,600–4,000，另加你自己银行的费用。",
+            "ja": "Global 表示のある ATM を探しましょう。コンビニにも多くあります。1回あたり約 ₩3,600〜4,000 の手数料に加え、自分の銀行の手数料もかかります。"
+          },
           "appliesTo": null,
           "lastVerified": null,
           "sourceURL": "https://www.haniseoul.com/travels/korea/atm-korea",
           "steps": [
-            { "en": "Take out larger amounts less often; the fee is per withdrawal." },
-            { "en": "When the ATM offers to charge you in your home currency, choose won (KRW). The ATM's conversion rate is worse." }
+            {
+              "en": "Take out larger amounts less often; the fee is per withdrawal.",
+              "zh-Hans": "手续费按次收，所以少取几次、每次多取一些。",
+              "ja": "手数料は1回ごとなので、まとめて少ない回数で。"
+            },
+            {
+              "en": "When the ATM offers to charge you in your home currency, choose won (KRW). The ATM's conversion rate is worse.",
+              "zh-Hans": "ATM 问要不要按本国货币结算时，选韩元（KRW）。ATM 的换算汇率更差。",
+              "ja": "ATM が自国通貨での決済を勧めてきたら、ウォン(KRW)を選びます。ATM の換算レートは不利です。"
+            }
           ]
         },
         {
           "id": "unionpay-subway",
-          "title": { "en": "Your UnionPay card works at subway card machines" },
-          "body": { "en": "The new subway card machines accept UnionPay as well as Visa, Mastercard, JCB and American Express, so you can buy a Climate Card or single ticket without cash." },
-          "appliesTo": { "cardBrands": ["unionPay"], "os": null, "nationalities": null },
+          "title": {
+            "en": "Your UnionPay card works at subway card machines",
+            "zh-Hans": "银联卡可以在地铁售卡机使用",
+            "ja": "銀聯カードは地下鉄の券売機で使えます"
+          },
+          "body": {
+            "en": "The new subway card machines accept UnionPay as well as Visa, Mastercard, JCB and American Express, so you can buy a Climate Card or single ticket without cash.",
+            "zh-Hans": "新的地铁售卡机除了 Visa、Mastercard、JCB 和美国运通，也支持银联，不用现金就能买气候同行卡或单程票。",
+            "ja": "新しい地下鉄の券売機は Visa、Mastercard、JCB、アメックスに加えて銀聯も使えるので、現金なしで気候同行カードや1回用乗車券が買えます。"
+          },
+          "appliesTo": {
+            "cardBrands": [
+              "unionPay"
+            ],
+            "os": null,
+            "nationalities": null
+          },
           "lastVerified": "2026-12-11",
           "sourceURL": "https://www.koreaherald.com/article/10907215"
         }
@@ -258,33 +600,90 @@
     },
     {
       "id": "wallets",
-      "title": { "en": "Apps from home" },
+      "title": {
+        "en": "Apps from home",
+        "zh-Hans": "国内常用的支付 App",
+        "ja": "いつもの決済アプリ"
+      },
       "systemImage": "qrcode",
       "items": [
         {
           "id": "wallet-alipay-wechat",
-          "title": { "en": "Pay with Alipay or WeChat Pay" },
-          "body": { "en": "Alipay+ is accepted at more than 2 million stores in Korea, and WeChat Pay can scan Korea's local payment QR codes." },
-          "appliesTo": { "cardBrands": null, "os": null, "nationalities": ["CN", "HK"] },
+          "title": {
+            "en": "Pay with Alipay or WeChat Pay",
+            "zh-Hans": "用支付宝或微信支付",
+            "ja": "Alipay や WeChat Pay で払う"
+          },
+          "body": {
+            "en": "Alipay+ is accepted at more than 2 million stores in Korea, and WeChat Pay can scan Korea's local payment QR codes.",
+            "zh-Hans": "韩国有 200 多万家商户支持 Alipay+，微信支付也可以扫韩国本地的支付二维码。",
+            "ja": "韓国では200万以上の店で Alipay+ が使え、WeChat Pay は韓国の決済 QR コードを読み取れます。"
+          },
+          "appliesTo": {
+            "cardBrands": null,
+            "os": null,
+            "nationalities": [
+              "CN",
+              "HK"
+            ]
+          },
           "lastVerified": "2026-12-11",
           "sourceURL": "https://www.chinadaily.com.cn/a/202604/24/WS69eac568a310d6866eb45429.html",
           "steps": [
-            { "en": "Look for the Alipay+ or ZeroPay sign at the counter." },
-            { "en": "Show your payment code to the cashier, or scan the store's QR code." },
-            { "en": "Check the amount in won before you confirm." },
-            { "en": "k.ride taxis also take Alipay+." }
+            {
+              "en": "Look for the Alipay+ or ZeroPay sign at the counter.",
+              "zh-Hans": "在收银台找 Alipay+ 或 ZeroPay 标志。",
+              "ja": "レジで Alipay+ か ZeroPay の表示を探します。"
+            },
+            {
+              "en": "Show your payment code to the cashier, or scan the store's QR code.",
+              "zh-Hans": "向店员出示付款码，或扫店家的二维码。",
+              "ja": "支払いコードを店員に見せるか、店の QR コードを読み取ります。"
+            },
+            {
+              "en": "Check the amount in won before you confirm.",
+              "zh-Hans": "确认前核对韩元金额。",
+              "ja": "確定前にウォンの金額を確認。"
+            },
+            {
+              "en": "k.ride taxis also take Alipay+.",
+              "zh-Hans": "k.ride 打车也支持 Alipay+。",
+              "ja": "k.ride のタクシーも Alipay+ で払えます。"
+            }
           ]
         },
         {
           "id": "wallet-paypay",
-          "title": { "en": "Pay with PayPay" },
-          "body": { "en": "PayPay works in Korea at stores showing the Alipay+ or ZeroPay sign. The app shows the amount in won and in yen." },
-          "appliesTo": { "cardBrands": null, "os": null, "nationalities": ["JP"] },
+          "title": {
+            "en": "Pay with PayPay",
+            "zh-Hans": "用 PayPay 支付",
+            "ja": "PayPay で払う"
+          },
+          "body": {
+            "en": "PayPay works in Korea at stores showing the Alipay+ or ZeroPay sign. The app shows the amount in won and in yen.",
+            "zh-Hans": "在韩国，有 Alipay+ 或 ZeroPay 标志的商店可以用 PayPay，App 会同时显示韩元和日元金额。",
+            "ja": "韓国では Alipay+ か ZeroPay の表示がある店で PayPay が使えます。金額はウォンと円の両方で表示されます。"
+          },
+          "appliesTo": {
+            "cardBrands": null,
+            "os": null,
+            "nationalities": [
+              "JP"
+            ]
+          },
           "lastVerified": "2026-12-11",
           "sourceURL": "https://about.paypay.ne.jp/en/pr/20250916/01/",
           "steps": [
-            { "en": "Update PayPay to the latest version before you fly." },
-            { "en": "At the counter, look for the Alipay+ or ZeroPay sign and show your code or scan the store's QR." }
+            {
+              "en": "Update PayPay to the latest version before you fly.",
+              "zh-Hans": "出发前把 PayPay 更新到最新版。",
+              "ja": "出発前に PayPay を最新版に更新しておきましょう。"
+            },
+            {
+              "en": "At the counter, look for the Alipay+ or ZeroPay sign and show your code or scan the store's QR.",
+              "zh-Hans": "在收银台找 Alipay+ 或 ZeroPay 标志，出示付款码或扫店家二维码。",
+              "ja": "レジで Alipay+ か ZeroPay の表示を確認し、コードを見せるか店の QR を読み取ります。"
+            }
           ]
         }
       ]

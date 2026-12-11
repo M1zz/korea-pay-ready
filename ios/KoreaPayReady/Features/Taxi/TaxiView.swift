@@ -4,10 +4,13 @@ import SwiftUI
 /// Fair Fare: pick a route, see a fair price range, ride with a Live Activity, log what you paid.
 struct TaxiView: View {
     @Environment(RideLogStore.self) private var rideLogStore
+    @Environment(ExchangeRateStore.self) private var exchangeRates
 
     @State private var origin: RideEndpoint? = .currentLocation
     @State private var destination: RideEndpoint?
     @State private var leavesCity = false
+    /// nil means leaving now.
+    @State private var departure: Date?
     @State private var picking: PickTarget?
 
     @State private var route: MKRoute?
@@ -54,6 +57,12 @@ struct TaxiView: View {
             }
             .task(id: routeKey) {
                 await loadRoute()
+            }
+            .task(id: destination?.id) {
+                await detectLeavingSeoul()
+            }
+            .task {
+                await exchangeRates.refresh()
             }
         }
     }
@@ -102,8 +111,17 @@ struct TaxiView: View {
             EndpointRow(label: "To", endpoint: destination, placeholder: "Where to?") { picking = .destination }
                 .accessibilityIdentifier("taxi.to")
             Toggle("Ride ends outside Seoul", isOn: $leavesCity)
+            DatePicker(
+                "Leaving",
+                selection: Binding(get: { departure ?? .now }, set: { departure = $0 }),
+                in: Date.now...,
+                displayedComponents: [.date, .hourAndMinute]
+            )
+            if departure != nil {
+                Button("Leave now instead") { departure = nil }
+            }
         } footer: {
-            Text("Leaving Seoul adds a surcharge. Incheon Airport counts as outside Seoul only past the city border.")
+            Text("Set automatically from the destination; change it if needed. Pick a later time to see the night fare in advance.")
         }
     }
 
@@ -125,6 +143,11 @@ struct TaxiView: View {
                     Text(fareRange(estimate))
                         .font(.largeTitle.bold())
                         .minimumScaleFactor(0.6)
+                    if let home = exchangeRates.approximate(estimate) {
+                        Text(home)
+                            .font(.headline)
+                            .foregroundStyle(.secondary)
+                    }
                     Text("\(distanceText(route.distance)) · about \(Duration.seconds(route.expectedTravelTime).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -132,7 +155,7 @@ struct TaxiView: View {
                 .accessibilityElement(children: .combine)
 
                 Button {
-                    startRide(estimate: estimate)
+                    startRide(route: route, rule: rule)
                 } label: {
                     Label("Start ride", systemImage: "car.fill")
                         .frame(maxWidth: .infinity)
@@ -142,6 +165,9 @@ struct TaxiView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(estimate.assumptions, id: \.self) { Text($0) }
                     Text("Seoul standard taxi fares from \(rule.effectiveFrom). Last verified \(rule.lastVerified).")
+                    if let rate = exchangeRates.rate {
+                        Text("Exchange rate: European Central Bank, \(rate.date).")
+                    }
                     Link("Official fare table", destination: rule.sourceURL)
                 }
             }
@@ -182,12 +208,12 @@ struct TaxiView: View {
 
     /// Re-route when either end changes.
     private var routeKey: String {
-        "\(origin?.id.uuidString ?? "-")|\(destination?.id.uuidString ?? "-")"
+        "\(origin?.id.uuidString ?? "-")|\(destination?.id.uuidString ?? "-")|\(Int((departure?.timeIntervalSince1970 ?? 0) / 300))"
     }
 
     private func estimate(for route: MKRoute, rule: FareRule) -> FareEstimate? {
         FareEngine.estimate(
-            .init(distanceMeters: route.distance, expectedSeconds: route.expectedTravelTime, departure: .now, leavesCity: leavesCity),
+            .init(distanceMeters: route.distance, expectedSeconds: route.expectedTravelTime, departure: departure ?? .now, leavesCity: leavesCity),
             rule: rule
         )
     }
@@ -204,7 +230,7 @@ struct TaxiView: View {
         request.source = origin.mapItem
         request.destination = destination.mapItem
         request.transportType = .automobile
-        request.departureDate = .now // travel time with expected traffic
+        request.departureDate = departure ?? .now // travel time with expected traffic
         isRouting = true
         defer { isRouting = false }
         do {
@@ -214,14 +240,30 @@ struct TaxiView: View {
         }
     }
 
+    /// Seoul's out-of-city surcharge applies when the ride ends outside Seoul.
+    /// Asks for the area name in English so the check does not depend on the device language.
+    private func detectLeavingSeoul() async {
+        guard let coordinate = destination?.coordinate else { return }
+        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        guard let area = try? await CLGeocoder()
+            .reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "en_US"))
+            .first?.administrativeArea else { return }
+        leavesCity = !area.localizedCaseInsensitiveContains("Seoul")
+    }
+
     private func pinDestination(at coordinate: CLLocationCoordinate2D) async {
         let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
         let name = try? await CLGeocoder().reverseGeocodeLocation(location).first?.name
         destination = RideEndpoint(pinnedAt: coordinate, name: name ?? String(localized: "Pinned place"))
     }
 
-    private func startRide(estimate: FareEstimate) {
-        guard let rule else { return }
+    /// The ride starts now, so the range is worked out again for the current time.
+    private func startRide(route: MKRoute, rule: FareRule) {
+        departure = nil
+        let estimate = FareEngine.estimate(
+            .init(distanceMeters: route.distance, expectedSeconds: route.expectedTravelTime, departure: .now, leavesCity: leavesCity),
+            rule: rule
+        )
         let newSession = RideSession(estimate: estimate, rule: rule, leavesCity: leavesCity)
         newSession.start()
         session = newSession
@@ -313,4 +355,5 @@ private struct RideInProgressSection: View {
 #Preview {
     TaxiView()
         .environment(RideLogStore(defaults: UserDefaults(suiteName: "preview")!))
+        .environment(ExchangeRateStore(defaults: UserDefaults(suiteName: "preview")!))
 }
