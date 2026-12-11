@@ -42,6 +42,8 @@ struct GuideItem: Codable, Identifiable, Sendable {
     /// ISO date (yyyy-MM-dd). nil means a human has not verified this item yet.
     let lastVerified: String?
     let sourceURL: URL?
+    /// Concrete how-to steps with real examples. Optional; most items have a few.
+    var steps: [LocalizedText]?
 }
 
 /// nil or empty arrays mean "applies to everyone".

@@ -171,32 +171,79 @@ private struct ChecklistRow: View {
     let onToggle: () -> Void
 
     var body: some View {
-        Button(action: onToggle) {
-            HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
+            Button(action: onToggle) {
                 Image(systemName: isChecked ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
+                    .font(.title2)
                     .foregroundStyle(isChecked ? Color.accentColor : .secondary)
-                    .accessibilityHidden(true)
+                    .frame(width: 32, height: 32)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(item.title.resolved())
+            .accessibilityValue(isChecked ? Text("Done") : Text("Not done"))
+            .accessibilityHint(isChecked ? "Marks this item as not done" : "Marks this item as done")
 
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(item.title.resolved())
-                        .font(.body.weight(.semibold))
-                    Text(item.body.resolved())
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    AudienceTags(appliesTo: item.appliesTo)
-                    VerificationLabel(lastVerified: item.lastVerified)
-                    if let url = item.sourceURL {
-                        Link("Source", destination: url)
-                            .font(.caption)
-                    }
+            VStack(alignment: .leading, spacing: 6) {
+                Text(item.title.resolved())
+                    .font(.body.weight(.semibold))
+                    .strikethrough(isChecked, color: .secondary)
+                Text(item.body.resolved())
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                if let steps = item.steps, !steps.isEmpty {
+                    StepsDisclosure(steps: steps)
+                }
+                AudienceTags(appliesTo: item.appliesTo)
+                VerificationLabel(lastVerified: item.lastVerified)
+                if let url = item.sourceURL {
+                    Link("Source", destination: url)
+                        .font(.caption)
                 }
             }
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isChecked ? .isSelected : [])
-        .accessibilityHint(isChecked ? "Marks this item as not done" : "Marks this item as done")
+        // Several controls share one list row: borderless keeps each tap on its own control.
+        .buttonStyle(.borderless)
+    }
+}
+
+/// Numbered how-to steps, folded so the checklist stays easy to scan.
+private struct StepsDisclosure: View {
+    let steps: [LocalizedText]
+    @State private var isExpanded = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                withAnimation(.snappy) { isExpanded.toggle() }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(isExpanded ? "Hide steps" : "Show \(steps.count) steps")
+                    Image(systemName: "chevron.down")
+                        .rotationEffect(.degrees(isExpanded ? 180 : 0))
+                        .accessibilityHidden(true)
+                }
+                .font(.subheadline.weight(.medium))
+            }
+
+            if isExpanded {
+                ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text("\(index + 1)")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 20, height: 20)
+                            .background(Circle().fill(Color.accentColor))
+                            .accessibilityHidden(true)
+                        Text(step.resolved())
+                            .font(.subheadline)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Step \(index + 1): \(step.resolved())")
+                }
+            }
+        }
     }
 }
 
