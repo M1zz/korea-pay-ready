@@ -10,11 +10,6 @@ struct PrepareView: View {
         NavigationStack {
             content
                 .navigationTitle("Prepare")
-                .toolbar {
-                    Button("Edit profile", systemImage: "person.crop.circle") {
-                        isShowingOnboarding = true
-                    }
-                }
                 .sheet(isPresented: $isShowingOnboarding) {
                     OnboardingView()
                 }
@@ -32,10 +27,15 @@ struct PrepareView: View {
         if let guide {
             let sections = ChecklistEngine.sections(for: guide, profile: profileStore.profile)
             List {
-                ProgressHeader(
-                    done: sections.flatMap(\.items).filter { profileStore.checkedItemIDs.contains($0.id) }.count,
-                    total: sections.flatMap(\.items).count
-                )
+                Section {
+                    ProfileSummary(profile: profileStore.profile) {
+                        isShowingOnboarding = true
+                    }
+                    ProgressHeader(
+                        done: sections.flatMap(\.items).filter { profileStore.checkedItemIDs.contains($0.id) }.count,
+                        total: sections.flatMap(\.items).count
+                    )
+                }
                 ForEach(sections) { section in
                     Section {
                         ForEach(section.items) { item in
@@ -69,6 +69,82 @@ struct PrepareView: View {
         } catch {
             loadError = error.localizedDescription
         }
+    }
+}
+
+/// Who the checklist is tailored for. Tapping it reopens the questions.
+private struct ProfileSummary: View {
+    let profile: TravelerProfile
+    let onEdit: () -> Void
+
+    var body: some View {
+        Button(action: onEdit) {
+            HStack(spacing: 12) {
+                Text(profile.nationality.map(ProfileText.flag) ?? "🌐")
+                    .font(.largeTitle)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Tailored for")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text(profile.nationality.map(ProfileText.countryName) ?? String(localized: "Any country"))
+                        .font(.headline)
+                    Text(profile.cardBrands.isEmpty ? String(localized: "No cards selected") : ProfileText.brandList(profile.cardBrands))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Text("Change")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.accentColor)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Changes your country and cards")
+    }
+}
+
+/// Why an item is in this checklist, when it is only for some travelers.
+private struct AudienceTags: View {
+    let appliesTo: Applicability?
+
+    var body: some View {
+        if let codes = appliesTo?.nationalities, !codes.isEmpty {
+            Label(
+                "For travelers from \(codes.map(ProfileText.countryName).formatted(.list(type: .or)))",
+                systemImage: "person.2"
+            )
+            .font(.caption)
+            .foregroundStyle(Color.accentColor)
+        }
+        if let brands = appliesTo?.cardBrands, !brands.isEmpty {
+            Label("For \(ProfileText.brandList(Set(brands), joiner: .or)) cards", systemImage: "creditcard")
+                .font(.caption)
+                .foregroundStyle(Color.accentColor)
+        }
+    }
+}
+
+private enum ProfileText {
+    /// "US" -> 🇺🇸
+    static func flag(_ regionCode: String) -> String {
+        String(String.UnicodeScalarView(regionCode.uppercased().unicodeScalars.compactMap {
+            UnicodeScalar(0x1F1A5 + $0.value)
+        }))
+    }
+
+    static func countryName(_ regionCode: String) -> String {
+        Locale.current.localizedString(forRegionCode: regionCode) ?? regionCode
+    }
+
+    /// Brands in a stable order, e.g. "Visa and Mastercard".
+    static func brandList(_ brands: Set<CardBrand>, joiner: ListFormatStyle<StringStyle, [String]>.ListType = .and) -> String {
+        CardBrand.allCases
+            .filter(brands.contains)
+            .map { String(localized: $0.title) }
+            .formatted(.list(type: joiner))
     }
 }
 
@@ -108,6 +184,7 @@ private struct ChecklistRow: View {
                     Text(item.body.resolved())
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                    AudienceTags(appliesTo: item.appliesTo)
                     VerificationLabel(lastVerified: item.lastVerified)
                     if let url = item.sourceURL {
                         Link("Source", destination: url)
