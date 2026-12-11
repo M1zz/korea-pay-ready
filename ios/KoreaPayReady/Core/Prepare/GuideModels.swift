@@ -5,17 +5,20 @@ struct LocalizedText: Codable, Hashable, Sendable {
     let en: String
     let zhHans: String?
     let ja: String?
+    var ko: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case en
         case zhHans = "zh-Hans"
         case ja
+        case ko
     }
 
     func resolved(for locale: Locale = .current) -> String {
         switch locale.language.languageCode?.identifier {
         case "zh": zhHans ?? en
         case "ja": ja ?? en
+        case "ko": ko ?? en
         default: en
         }
     }

@@ -76,6 +76,9 @@ struct ChecklistEngineTests {
         #expect(text.resolved(for: Locale(identifier: "zh-Hans")) == "你好")
         #expect(text.resolved(for: Locale(identifier: "ja")) == "Hello")
         #expect(text.resolved(for: Locale(identifier: "fr")) == "Hello")
+        #expect(text.resolved(for: Locale(identifier: "ko")) == "Hello")
+        let korean = LocalizedText(en: "Hello", zhHans: nil, ja: nil, ko: "안녕하세요")
+        #expect(korean.resolved(for: Locale(identifier: "ko_KR")) == "안녕하세요")
     }
 }
 

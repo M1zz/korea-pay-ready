@@ -9,6 +9,12 @@
             "value" : "Pay Ready"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay Ready"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
             "value" : "Pay Ready のステッカーを読み取ると、この店での支払い方法がわかります。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay Ready 스티커를 찍으면 이 매장에서 어떻게 결제하는지 보여 줍니다."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39,6 +51,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "店舗 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매장 %@"
           }
         },
         "zh-Hans" : {

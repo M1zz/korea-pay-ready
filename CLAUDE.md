@@ -21,7 +21,7 @@ The moat is the payment-acceptance dataset, not the code.
 - Location is requested only when a feature needs it (Map open, ride start). No background tracking outside an active ride.
 - Reports are anonymous. Store a random install ID, never personal data.
 - Policy data (fares, transit rules, guide content) lives in JSON fetched remotely, never hardcoded. Every item carries `lastVerified` (ISO date) and `sourceURL`.
-- English is the base language; zh-Hans and ja next. All user-facing strings go through the String Catalog.
+- English is the base language and the fallback; zh-Hans, ja and ko are translated. All user-facing strings go through the String Catalog.
 - Accessibility: Dynamic Type, VoiceOver labels on every map marker and control, no color-only status (use icon + text).
 
 ## Tech stack
@@ -54,7 +54,7 @@ docs/decisions/             # ADRs
 
 ## Current state (v0.1.0 skeleton)
 - Done: all five targets (app, App Clip, widgets, unit tests, UI tests) with a shared scheme, tabs, onboarding (nationality + card brands; OS is set to iOS automatically), checklist from bundled guide.json, sample map with in-memory reports, TrustScorer, ReportPolicy, ChecklistEngine, domain Codable round-trip tests. Guide content researched with sources (items backed only by blogs keep `lastVerified: null`). Fair Fare: `fare-rules.json` (Seoul, official table), `FareEngine` with tests, Taxi tab with route search, fair range, ride with Live Activity, actual fare log, overcharge report help.
-- Also done: zh-Hans and ja for all screens and guide.json; taxi departure-time picker, out-of-Seoul detected from the destination, fare range in the home currency (ECB rates via Frankfurter, cached for offline).
+- Also done: zh-Hans, ja and ko for all screens and guide.json; taxi departure-time picker, out-of-Seoul detected from the destination, fare range in the home currency (ECB rates via Frankfurter, cached for offline).
 - Next: Phase 1 (see docs or the product doc): remote guide updates, SwiftData for check state.
 
 ## Domain model (keep names consistent across iOS, backend, web)

@@ -19,7 +19,7 @@ Know before you pay in Korea. An information and trust layer for foreign visitor
 `ios/Shared/` is compiled into both the app and the widget extension (Live Activity attributes).
 
 ## What is in this skeleton (v0.1.0)
-- Three tabs: **Prepare**, **Map**, **Taxi**. English is the base language; `zh-Hans` and `ja` are fully translated (screens and guide).
+- Three tabs: **Prepare**, **Map**, **Taxi**. English is the base language; `zh-Hans`, `ja` and `ko` are fully translated (screens and guide).
 - **Prepare**: 2-question onboarding (nationality, card brands), checklist filtered by `ChecklistEngine`, check state saved locally, "Last verified" label on every item. Content in `Resources/guide.json` (all `TODO(verify)` for now).
 - **Map**: MapKit map with 3 clearly labeled sample stores, payment method filter, status markers (icon + color), store sheet with one-tap reports. Reports live in memory. A Debug-only button adds sample reports.
 - **Taxi** (Fair Fare): pick start and destination (search or tap the map), MapKit route on the map, fair fare range from `Resources/fare-rules.json` (Seoul official table) via `FareEngine`. Start a ride to run a live meter estimate (`FareMeter`: distance when moving, time below 15.72 km/h, surcharge per moment) on screen and in the Live Activity; enter the actual fare after; 20%+ over the range shows an English complaint text and Seoul's report channel.

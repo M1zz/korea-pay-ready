@@ -41,6 +41,12 @@
             "value" : "位置情報は近くのお店の表示とタクシー料金の目安に使います。保存や共有はしません。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치는 근처 매장을 보여 주고 택시 요금을 어림하는 데만 씁니다. 저장하거나 공유하지 않습니다."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
