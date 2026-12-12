@@ -23,8 +23,8 @@ struct CodableRoundTripTests {
 
     @Test func merchant() throws {
         try roundTrip(Merchant(
-            id: "m1", nameKo: "가게", nameEn: "Shop", category: "food",
-            latitude: 37.56, longitude: 126.98, district: "Jung-gu", source: .merchantVerified
+            id: "poi:37.56000,126.98000", name: "Shop",
+            latitude: 37.56, longitude: 126.98, source: .merchantVerified
         ))
     }
 

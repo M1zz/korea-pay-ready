@@ -40,7 +40,7 @@ ios/
     Features/Prepare/
     Features/Map/
     Features/Taxi/
-    Resources/              # Localizable.xcstrings, guide.json, fare-rules.json, sample-merchants.json, Assets
+    Resources/              # Localizable.xcstrings, guide.json, fare-rules.json, Assets
   KoreaPayReadyTests/       # Swift Testing
   KoreaPayReadyUITests/     # XCUITest
   KoreaPayReadyClip/        # App Clip target (placeholder screen; content in Phase 3)
@@ -53,13 +53,13 @@ docs/decisions/             # ADRs
 ```
 
 ## Current state (v0.1.0 skeleton)
-- Done: all five targets (app, App Clip, widgets, unit tests, UI tests) with a shared scheme, tabs, onboarding (nationality + card brands; OS is set to iOS automatically), checklist from bundled guide.json, sample map with in-memory reports, TrustScorer, ReportPolicy, ChecklistEngine, domain Codable round-trip tests. Guide content researched with sources (items backed only by blogs keep `lastVerified: null`). Fair Fare: `fare-rules.json` (Seoul, official table), `FareEngine` with tests, Taxi tab with route search, fair range, ride with Live Activity, actual fare log, overcharge report help.
+- Done: all five targets (app, App Clip, widgets, unit tests, UI tests) with a shared scheme, tabs, onboarding (nationality + card brands; OS is set to iOS automatically), checklist from bundled guide.json, Card OK map on Apple Maps' real stores (ADR 0004) with reports shared through CloudKit, TrustScorer, ReportPolicy, ChecklistEngine, domain Codable round-trip tests. Guide content researched with sources (items backed only by blogs keep `lastVerified: null`). Fair Fare: `fare-rules.json` (Seoul, official table), `FareEngine` with tests, Taxi tab with route search, fair range, ride with Live Activity, actual fare log, overcharge report help.
 - Also done: zh-Hans, ja and ko for all screens and guide.json; taxi departure-time picker, out-of-Seoul detected from the destination, fare range in the home currency (ECB rates via Frankfurter, cached for offline).
 - Next: Phase 1 (see docs or the product doc): remote guide updates, SwiftData for check state.
 
 ## Domain model (keep names consistent across iOS, backend, web)
 - `PaymentMethod`: `foreignCard`, `applePay`, `alipayPlus`, `wechatPay`, `cashOnly`, `koreanCardOnly`
-- `Merchant`: id, name (ko + en), category, lat, lng, district, source (`seed` | `user` | `merchantVerified`)
+- `Merchant`: id (`PlaceID`: `poi:<lat>,<lng>` of the Apple Maps place, ADR 0004), name? (from Apple Maps, in the visitor's language), lat, lng, source (`seed` | `user` | `merchantVerified`)
 - `PaymentReport`: id, merchantId, method, outcome (`worked` | `failed`), cardBrand?, createdAt, installId
 - `AcceptanceStatus` per merchant+method, computed from reports in the last 30 days:
   - fewer than 3 reports → `unverified`

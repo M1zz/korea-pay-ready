@@ -19,6 +19,7 @@ struct RootView: View {
     RootView()
         .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!))
         .environment(ReportStore())
+        .environment(PlaceDirectory(defaults: UserDefaults(suiteName: "preview")!))
         .environment(RideLogStore(defaults: UserDefaults(suiteName: "preview")!))
         .environment(ExchangeRateStore(defaults: UserDefaults(suiteName: "preview")!))
 }

@@ -4,6 +4,7 @@ import SwiftUI
 struct KoreaPayReadyApp: App {
     @State private var profileStore = ProfileStore()
     @State private var reportStore = ReportStore(cloud: CloudKitReportCloud(), fileURL: ReportStore.defaultFileURL)
+    @State private var placeDirectory = PlaceDirectory()
     @State private var rideLogStore = RideLogStore()
     @State private var exchangeRateStore = ExchangeRateStore()
     @Environment(\.scenePhase) private var scenePhase
@@ -13,6 +14,7 @@ struct KoreaPayReadyApp: App {
             RootView()
                 .environment(profileStore)
                 .environment(reportStore)
+                .environment(placeDirectory)
                 .environment(rideLogStore)
                 .environment(exchangeRateStore)
                 .onChange(of: scenePhase) { _, phase in

@@ -5,15 +5,15 @@ struct MerchantDetailView: View {
 
     @Environment(ReportStore.self) private var reportStore
     @Environment(ProfileStore.self) private var profileStore
+    @Environment(PlaceDirectory.self) private var placeDirectory
+    @State private var name: String?
     @State private var message: LocalizedStringResource?
 
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    LabeledContent("Korean name", value: merchant.nameKo)
-                    LabeledContent("Area", value: merchant.district)
-                    if merchant.source == .merchantVerified {
+                if merchant.source == .merchantVerified {
+                    Section {
                         Label("Verified by the store", systemImage: "checkmark.seal.fill")
                     }
                 }
@@ -70,8 +70,15 @@ struct MerchantDetailView: View {
                 }
                 #endif
             }
-            .navigationTitle(merchant.nameEn)
+            .navigationTitle(name.map { Text($0) } ?? Text("Store on the map"))
             .navigationBarTitleDisplayMode(.inline)
+            .task {
+                // A store first seen through someone else's report has no name on this iPhone yet.
+                name = merchant.name
+                if name == nil {
+                    name = await placeDirectory.lookUpName(for: merchant)
+                }
+            }
         }
     }
 
