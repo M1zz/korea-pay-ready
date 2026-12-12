@@ -9,7 +9,8 @@ final class TabNavigationUITests: XCTestCase {
     func testThreeTabsExist() {
         let app = XCUIApplication()
         // Skip onboarding: the argument domain overrides the stored UserDefaults value.
-        app.launchArguments += ["-hasOnboarded", "YES"]
+        // English labels are asserted below, so pin the language whatever the device uses.
+        app.launchArguments += ["-hasOnboarded", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
         let tabBar = app.tabBars.firstMatch
