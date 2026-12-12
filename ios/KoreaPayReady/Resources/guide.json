@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updatedAt": "2026-12-11",
+  "version": 4,
+  "updatedAt": "2026-12-12",
   "sections": [
     {
       "id": "arrival",
@@ -27,7 +27,7 @@
             "ko": "공항철도 직통열차는 서울역까지 약 ₩13,000 이고 해외 카드로 살 수 있습니다. 일반열차는 약 ₩4,750–5,350 으로 더 싸지만 T-money 카드로 냅니다."
           },
           "appliesTo": null,
-          "lastVerified": null,
+          "lastVerified": "2026-12-12",
           "sourceURL": "https://www.arex.or.kr/main.do?lang=eng",
           "steps": [
             {
@@ -71,7 +71,7 @@
             "ko": "공항 환율은 보통 시내보다 몇 퍼센트 나쁩니다. 첫날 쓸 만큼, 예를 들어 ₩50,000 만 바꾸고 나머지는 시내에서 바꿉니다."
           },
           "appliesTo": null,
-          "lastVerified": null,
+          "lastVerified": "2026-12-12",
           "sourceURL": "https://www.haniseoul.com/travels/korea/currency-exchange-korea",
           "steps": [
             {
@@ -165,26 +165,26 @@
             "ko": "교통카드로 지하철은 10km 까지 ₩1,550 입니다. 1회용 승차권은 ₩1,650 에 보증금 ₩500 이 붙습니다."
           },
           "appliesTo": null,
-          "lastVerified": null,
+          "lastVerified": "2026-12-12",
           "sourceURL": "https://koreasorted.com/public-transportation-korea-cost/",
           "steps": [
             {
-              "en": "Longer trips add ₩100 for every 5 km after the first 10 km.",
-              "zh-Hans": "超过 10 公里后，每 5 公里加 ₩100。",
-              "ja": "10kmを超えると5kmごとに ₩100 加算。",
-              "ko": "10km 를 넘으면 5km 마다 ₩100 이 더해집니다."
+              "en": "From 10 to 50 km, add ₩100 every 5 km. Past 50 km, add ₩100 every 8 km.",
+              "zh-Hans": "10–50 公里每 5 公里加 ₩100，超过 50 公里每 8 公里加 ₩100。",
+              "ja": "10〜50kmは5kmごとに ₩100、50kmを超えると8kmごとに ₩100 加算。",
+              "ko": "10–50km 는 5km 마다, 50km 를 넘으면 8km 마다 ₩100 이 더해집니다."
             },
             {
-              "en": "With a card, changing between subway and bus within 30 minutes is free or cheap. Single tickets get no transfer discount.",
-              "zh-Hans": "用卡在 30 分钟内换乘地铁和公交免费或很便宜。单程票没有换乘优惠。",
-              "ja": "カードなら30分以内の地下鉄・バスの乗り換えは無料か割安。1回用乗車券は乗り換え割引なし。",
-              "ko": "카드로 30분 안에 지하철과 버스를 갈아타면 무료이거나 쌉니다. 1회용 승차권은 환승 할인이 없습니다."
+              "en": "With a card, changing between subway and bus is free or cheap within 30 minutes, or 60 minutes from 9 pm to 7 am. Single tickets get no transfer discount.",
+              "zh-Hans": "用卡在 30 分钟内换乘地铁和公交免费或很便宜，晚上 9 点到早上 7 点可延长到 60 分钟。单程票没有换乘优惠。",
+              "ja": "カードなら地下鉄・バスの乗り換えは30分以内(21時〜翌7時は60分以内)なら無料か割安。1回用乗車券は乗り換え割引なし。",
+              "ko": "카드로 지하철·버스를 갈아타면 30분 안(밤 9시–아침 7시는 60분 안)이면 무료이거나 쌉니다. 1회용 승차권은 환승 할인이 없습니다."
             },
             {
-              "en": "With a single ticket, put it in the deposit refund machine at your exit station to get ₩500 back.",
-              "zh-Hans": "用单程票的话，在出站的车站把票插进押金退还机，可退回 ₩500。",
-              "ja": "1回用乗車券は、降りた駅の保証金返却機に入れると ₩500 が戻ります。",
-              "ko": "1회용 승차권은 내린 역의 보증금 환급기에 넣으면 ₩500 을 돌려받습니다."
+              "en": "A single ticket also costs more for longer trips. Put it in the deposit refund machine at your exit station to get ₩500 back.",
+              "zh-Hans": "单程票距离越远也越贵。出站时把票插进押金退还机，可退回 ₩500。",
+              "ja": "1回用乗車券も距離に応じて高くなります。降りた駅の保証金返却機に入れると ₩500 が戻ります。",
+              "ko": "1회용 승차권도 멀리 가면 요금이 오릅니다. 내린 역의 보증금 환급기에 넣으면 ₩500 을 돌려받습니다."
             },
             {
               "en": "Example: four rides a day cost about ₩6,200 with a card, so a 1-day Climate Card at ₩5,000 pays off.",
@@ -283,38 +283,44 @@
         {
           "id": "rail-korail-site",
           "title": {
-            "en": "Book KTX on Korail's English site",
-            "zh-Hans": "在 Korail 英文网站订 KTX",
-            "ja": "KTX は Korail の英語サイトで予約",
-            "ko": "KTX 는 코레일 영어 사이트에서 예매"
+            "en": "Book KTX on Korail's website",
+            "zh-Hans": "在 Korail 官网订 KTX",
+            "ja": "KTX は Korail の公式サイトで予約",
+            "ko": "KTX 는 코레일 홈페이지에서 예매"
           },
           "body": {
-            "en": "Korail's site for foreign visitors is in English and takes overseas credit cards. Book before you fly for weekends and holidays.",
-            "zh-Hans": "Korail 面向外国游客的网站有英文，可用境外信用卡。周末和节假日最好出发前订好。",
-            "ja": "Korail の外国人向けサイトは英語で、海外クレジットカードが使えます。週末や祝日は出発前に予約を。",
-            "ko": "코레일의 외국인용 사이트는 영어로 되어 있고 해외 신용카드를 받습니다. 주말과 공휴일은 출국 전에 예매합니다."
+            "en": "Korail's site for visitors is in English, Chinese and Japanese and takes overseas cards. Tickets go on sale 2 months ahead; weekends and holidays sell out, so book before you fly.",
+            "zh-Hans": "Korail 面向游客的网站有英文、中文和日文，可用境外卡。车票提前 2 个月开售，周末和节假日容易售罄，最好出发前订好。",
+            "ja": "Korail の旅行者向けサイトは英語・中国語・日本語に対応し、海外カードが使えます。切符は2か月前から発売。週末や祝日は売り切れるので出発前に予約を。",
+            "ko": "코레일의 외국인용 홈페이지는 영어·중국어·일본어로 되어 있고 해외 카드를 받습니다. 표는 2개월 전부터 열리고 주말·공휴일은 매진되니 출국 전에 예매합니다."
           },
           "appliesTo": null,
-          "lastVerified": null,
-          "sourceURL": "https://www.letskorail.com",
+          "lastVerified": "2026-12-12",
+          "sourceURL": "https://www.korail.com/global/eng/main",
           "steps": [
             {
-              "en": "Open letskorail.com and choose English.",
-              "zh-Hans": "打开 letskorail.com，选择英文。",
-              "ja": "letskorail.com を開き、English を選びます。",
-              "ko": "letskorail.com 에 들어가 English 를 고릅니다."
+              "en": "Open korail.com/global and choose your language. The old letskorail.com moved here in February 2025.",
+              "zh-Hans": "打开 korail.com/global 选择语言。原来的 letskorail.com 已于 2025 年 2 月并入这里。",
+              "ja": "korail.com/global を開いて言語を選びます。旧 letskorail.com は2025年2月にここへ統合されました。",
+              "ko": "korail.com/global 에 들어가 언어를 고릅니다. 예전 letskorail.com 은 2025년 2월 여기로 합쳐졌습니다."
             },
             {
-              "en": "Enter your name exactly as in your passport.",
-              "zh-Hans": "姓名要和护照上完全一致。",
-              "ja": "名前はパスポートの表記どおりに入力。",
-              "ko": "이름은 여권과 똑같이 넣습니다."
+              "en": "Enter your name exactly as on your passport and card, including spaces.",
+              "zh-Hans": "姓名的拼写和空格要与护照和信用卡完全一致。",
+              "ja": "名前はパスポートとカードの表記どおり、スペースも含めて正確に入力。",
+              "ko": "이름은 여권·카드와 철자, 띄어쓰기까지 똑같이 넣습니다."
             },
             {
-              "en": "Pay with your card. If it is declined, try another card at home, not at the station.",
-              "zh-Hans": "用卡支付。如果被拒，出发前在家换一张卡试，不要等到车站。",
-              "ja": "カードで支払い。通らなければ、駅ではなく出発前に別のカードで試しましょう。",
-              "ko": "카드로 냅니다. 거절되면 역에서가 아니라 출국 전에 다른 카드로 해 봅니다."
+              "en": "Turn on 3D Secure (online payment verification) for your card first, or the payment may be declined.",
+              "zh-Hans": "先给信用卡开通 3D Secure（网上支付验证），否则付款可能被拒。",
+              "ja": "先にカードの 3D セキュア(オンライン決済の本人認証)を有効にしておかないと、決済が通らないことがあります。",
+              "ko": "카드의 3D Secure(해외 온라인 결제 본인인증)를 미리 켜 두지 않으면 결제가 거절될 수 있습니다."
+            },
+            {
+              "en": "Lunar New Year and Chuseok holidays have their own booking dates.",
+              "zh-Hans": "春节和中秋节假期有单独的订票日期。",
+              "ja": "旧正月と秋夕(チュソク)の期間は別の予約日程になります。",
+              "ko": "설·추석 명절 기간은 따로 정한 예매 일정을 따릅니다."
             }
           ]
         },
@@ -327,14 +333,34 @@
             "ko": "기차를 많이 타면 코레일패스도 생각해 보기"
           },
           "body": {
-            "en": "The Korail Pass is only for foreign visitors. You need a valid passport and a credit card to buy it. Compare it with single tickets: two Seoul–Busan round trips already cost about ₩217,600.",
-            "zh-Hans": "Korail Pass 仅限外国游客，购买需要有效护照和信用卡。和单程票比一比：首尔–釜山往返两次就要约 ₩217,600。",
-            "ja": "Korail Pass は外国人旅行者専用で、有効なパスポートとクレジットカードが必要です。普通乗車券と比べてみましょう:ソウル–釜山の往復2回で約 ₩217,600 です。",
-            "ko": "코레일패스는 외국인 여행자만 살 수 있고, 유효한 여권과 신용카드가 필요합니다. 일반 승차권과 비교해 보세요. 서울–부산 왕복 두 번이면 벌써 약 ₩217,600 입니다."
+            "en": "For foreign visitors only, with a valid passport and a credit card in your name. Pick 2, 3, 4 or 5 days within 10 days of your first ride. Adults: ₩131,000, ₩186,000, ₩234,000, ₩275,000.",
+            "zh-Hans": "仅限外国游客，需要有效护照和本人名下的信用卡。在首次乘车后的 10 天内任选 2、3、4 或 5 天。成人：₩131,000、₩186,000、₩234,000、₩275,000。",
+            "ja": "外国人旅行者専用で、有効なパスポートと本人名義のクレジットカードが必要。初回乗車から10日以内に2・3・4・5日を選べます。大人:₩131,000、₩186,000、₩234,000、₩275,000。",
+            "ko": "외국인 여행자 전용이고, 유효한 여권과 본인 명의 신용카드가 필요합니다. 첫 탑승일부터 10일 안에서 2·3·4·5일을 고릅니다. 어른 ₩131,000 · ₩186,000 · ₩234,000 · ₩275,000 입니다."
           },
           "appliesTo": null,
-          "lastVerified": null,
-          "sourceURL": "https://www.letskorail.com"
+          "lastVerified": "2026-12-12",
+          "sourceURL": "https://www.korail.com/global/eng/main",
+          "steps": [
+            {
+              "en": "Compare first: one Seoul–Busan round trip is ₩108,800, cheaper than a 2-day pass. Two round trips are ₩217,600.",
+              "zh-Hans": "先比较：首尔–釜山往返一次 ₩108,800，比 2 天票便宜；往返两次是 ₩217,600。",
+              "ja": "まず比較を:ソウル–釜山の1往復は ₩108,800 で2日券より安く、2往復なら ₩217,600 です。",
+              "ko": "먼저 비교하세요. 서울–부산 왕복 한 번은 ₩108,800 으로 2일권보다 쌉니다. 왕복 두 번이면 ₩217,600 입니다."
+            },
+            {
+              "en": "Children 6–12: ₩66,000, ₩93,000, ₩117,000, ₩138,000. One child under 6 rides free with each adult, without a seat.",
+              "zh-Hans": "6–12 岁儿童：₩66,000、₩93,000、₩117,000、₩138,000。每位成人可免费带 1 名 6 岁以下幼儿（不占座）。",
+              "ja": "6〜12歳:₩66,000、₩93,000、₩117,000、₩138,000。大人1人につき6歳未満1人は座席なしで無料。",
+              "ko": "어린이(6–12세)는 ₩66,000 · ₩93,000 · ₩117,000 · ₩138,000. 어른 한 명당 6세 미만 한 명은 좌석 없이 무료입니다."
+            },
+            {
+              "en": "Korail Pass Plus adds a prepaid transit card (Rail+) for ₩8,000 more.",
+              "zh-Hans": "加 ₩8,000 可买含预付交通卡（Rail+）的 Korail Pass Plus。",
+              "ja": "₩8,000 追加で、交通系プリペイドカード(レールプラス)付きの Korail Pass Plus になります。",
+              "ko": "₩8,000 을 더 내면 선불 교통카드(레일플러스)가 붙은 코레일패스 플러스가 됩니다."
+            }
+          ]
         }
       ]
     },
@@ -373,10 +399,22 @@
               "ko": "출국 전에 배달의민족을 깔고 내 전화번호로 가입해 봅니다."
             },
             {
-              "en": "Enter your hotel address in Korean; copy it from your booking confirmation.",
-              "zh-Hans": "用韩文填写酒店地址，可以从预订确认单里复制。",
-              "ja": "ホテルの住所は韓国語で。予約確認メールからコピーできます。",
-              "ko": "호텔 주소는 한국어로 넣습니다. 예약 확인 메일에서 복사합니다."
+              "en": "Hotels often don't let riders up. Enter the hotel name and street address, and in the delivery note write \"I will pick up at the lobby\" (1층 로비에서 받겠습니다).",
+              "zh-Hans": "很多酒店不让外卖员上楼。填写酒店名和路名地址，并在备注里写“I will pick up at the lobby”（1층 로비에서 받겠습니다）。",
+              "ja": "ホテルは部屋まで配達できないことが多いです。ホテル名と道路名住所を入力し、配達メモに「I will pick up at the lobby」(1층 로비에서 받겠습니다)と書きます。",
+              "ko": "호텔은 객실까지 못 오는 곳이 많습니다. 호텔 이름과 도로명 주소를 넣고, 요청사항에 \"1층 로비에서 받겠습니다\" 라고 적습니다."
+            },
+            {
+              "en": "Airbnb: put the building door code in the delivery note, or meet the rider at the front entrance.",
+              "zh-Hans": "Airbnb：在备注里写上大楼门禁密码，或者到一楼大门口取餐。",
+              "ja": "Airbnb:建物の共用玄関の暗証番号を配達メモに書くか、1階の玄関で受け取ります。",
+              "ko": "에어비앤비는 공동현관 비밀번호를 요청사항에 적거나, 1층 공동현관 앞에서 받습니다."
+            },
+            {
+              "en": "Han River parks have no street address. Search for the park's delivery zone, such as 여의도 한강공원 배달존, and keep app notifications on.",
+              "zh-Hans": "汉江公园没有门牌地址。搜索公园的外卖区，比如“여의도 한강공원 배달존”，并打开 App 通知。",
+              "ja": "漢江公園には住所がありません。「여의도 한강공원 배달존」のように公園の配達ゾーンを検索し、アプリの通知をオンに。",
+              "ko": "한강공원은 주소가 없습니다. \"여의도 한강공원 배달존\" 처럼 배달존을 검색해 고르고, 앱 알림을 켜 둡니다."
             },
             {
               "en": "If Baemin fails, Shuttle works without a Korean number. It mainly covers Itaewon, Gangnam and Hongdae.",
@@ -607,7 +645,7 @@
             "ko": "광장시장과 남대문시장 먹거리 노점은 현금만 받는 곳이 많습니다. 시장 가는 날은 ₩1,000 · ₩5,000 · ₩10,000 권으로 약 ₩50,000–80,000 을 챙깁니다."
           },
           "appliesTo": null,
-          "lastVerified": null,
+          "lastVerified": "2026-12-12",
           "sourceURL": "https://deliveryspot.kr/en/guides/how-much-cash-to-carry-in-korea",
           "steps": [
             {
@@ -617,10 +655,10 @@
               "ko": "주문 전에 카드 단말기나 QR 스티커가 있는지 보고, 안 보이면 물어봅니다."
             },
             {
-              "en": "Break big notes at a convenience store, not at a small stall.",
-              "zh-Hans": "大面额钞票去便利店找开，不要在小摊上找。",
-              "ja": "大きなお札は小さな屋台ではなくコンビニでくずしましょう。",
-              "ko": "큰 돈은 작은 노점이 아니라 편의점에서 바꿉니다."
+              "en": "To break a ₩50,000 note, buy something small at a convenience store, like water. Shops won't just change money.",
+              "zh-Hans": "想换开 ₩50,000，就在便利店买瓶水之类的小东西。店里一般不单纯帮忙换零钱。",
+              "ja": "₩50,000 札をくずすなら、コンビニで水などを買って払いましょう。両替だけは断られることがあります。",
+              "ko": "₩50,000 권은 편의점에서 물 같은 작은 걸 사면서 내서 잔돈을 만듭니다. 사지 않고 바꿔 달라고만 하면 거절될 수 있습니다."
             }
           ]
         },
@@ -633,13 +671,13 @@
             "ko": "Global ATM 에서 뽑기"
           },
           "body": {
-            "en": "Look for ATMs marked Global, including many in convenience stores. Expect a fee of about ₩3,600–4,000 per withdrawal plus your own bank's fee.",
-            "zh-Hans": "找标有 Global 的 ATM，很多在便利店里。每次取款手续费约 ₩3,600–4,000，另加你自己银行的费用。",
-            "ja": "Global 表示のある ATM を探しましょう。コンビニにも多くあります。1回あたり約 ₩3,600〜4,000 の手数料に加え、自分の銀行の手数料もかかります。",
-            "ko": "Global 표시가 있는 ATM 을 찾습니다. 편의점에도 많습니다. 한 번 뽑을 때 약 ₩3,600–4,000 수수료에 내 은행 수수료가 더 붙습니다."
+            "en": "Use ATMs marked Global ATM or Global Service, found in convenience stores, bank branches and subway stations. Each withdrawal costs about ₩3,600–4,000 plus your own bank's fee.",
+            "zh-Hans": "使用标有 Global ATM 或 Global Service 的 ATM，便利店、银行网点和地铁站都有。每次取款手续费约 ₩3,600–4,000，另加你自己银行的费用。",
+            "ja": "Global ATM や Global Service 表示のある ATM を使います。コンビニ、銀行の支店、地下鉄の駅にあります。1回あたり約 ₩3,600〜4,000 の手数料に加え、自分の銀行の手数料もかかります。",
+            "ko": "Global ATM 또는 Global Service 표시가 있는 ATM 을 씁니다. 편의점, 은행 지점, 지하철역에 있습니다. 한 번 뽑을 때 약 ₩3,600–4,000 수수료에 내 은행 수수료가 더 붙습니다."
           },
           "appliesTo": null,
-          "lastVerified": null,
+          "lastVerified": "2026-12-12",
           "sourceURL": "https://www.haniseoul.com/travels/korea/atm-korea",
           "steps": [
             {
@@ -649,10 +687,16 @@
               "ko": "수수료가 건당이니 크게 뽑아 횟수를 줄입니다."
             },
             {
-              "en": "When the ATM offers to charge you in your home currency, choose won (KRW). The ATM's conversion rate is worse.",
-              "zh-Hans": "ATM 问要不要按本国货币结算时，选韩元（KRW）。ATM 的换算汇率更差。",
-              "ja": "ATM が自国通貨での決済を勧めてきたら、ウォン(KRW)を選びます。ATM の換算レートは不利です。",
-              "ko": "ATM 이 자국 통화로 결제하겠냐고 물으면 원화(KRW)를 고릅니다. ATM 환율이 더 나쁩니다."
+              "en": "Convenience store ATMs give about ₩100,000–300,000 at a time. For more, use a Global ATM in a bank branch (up to ₩1,000,000).",
+              "zh-Hans": "便利店 ATM 每次只能取约 ₩100,000–300,000。要取更多，去银行网点里的 Global ATM（最多 ₩1,000,000）。",
+              "ja": "コンビニの ATM は1回 ₩100,000〜300,000 ほど。多く引き出すなら銀行支店の Global ATM(最大 ₩1,000,000)へ。",
+              "ko": "편의점 ATM 은 한 번에 ₩100,000–300,000 정도만 됩니다. 큰 금액은 은행 지점 안의 Global ATM(최대 ₩1,000,000)을 씁니다."
+            },
+            {
+              "en": "When the ATM offers to charge you in your home currency, decline and choose won (KRW, without conversion). The ATM's rate is worse.",
+              "zh-Hans": "ATM 问要不要按本国货币结算时，选择拒绝并选韩元（KRW，不转换）。ATM 的汇率更差。",
+              "ja": "ATM が自国通貨での決済を勧めてきたら断り、ウォン(KRW、換算なし)を選びます。ATM のレートは不利です。",
+              "ko": "ATM 이 자국 통화로 결제하겠냐고 물으면 거절하고 원화(KRW, 환산 안 함)를 고릅니다. ATM 환율이 더 나쁩니다."
             }
           ]
         },
