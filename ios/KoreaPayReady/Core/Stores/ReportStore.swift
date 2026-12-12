@@ -124,13 +124,4 @@ final class ReportStore {
     static var defaultFileURL: URL {
         URL.applicationSupportDirectory.appending(path: "reports.json")
     }
-
-    #if DEBUG
-    /// Adds reports from fake installs so the map shows non-"unverified" states during development.
-    func addSampleReports(merchantId: String, method: PaymentMethod, outcomes: [PaymentReport.Outcome]) {
-        for outcome in outcomes {
-            reports.append(PaymentReport(merchantId: merchantId, method: method, outcome: outcome, installId: UUID()))
-        }
-    }
-    #endif
 }

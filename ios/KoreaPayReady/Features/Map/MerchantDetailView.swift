@@ -6,6 +6,7 @@ struct MerchantDetailView: View {
     @Environment(ReportStore.self) private var reportStore
     @Environment(ProfileStore.self) private var profileStore
     @Environment(PlaceDirectory.self) private var placeDirectory
+    @Environment(\.dismiss) private var dismiss
     @State private var name: String?
     @State private var message: LocalizedStringResource?
 
@@ -58,20 +59,14 @@ struct MerchantDetailView: View {
                     }
                 }
 
-                #if DEBUG
-                Section("Debug") {
-                    Button("Add 4 sample 'worked' reports for foreign card") {
-                        reportStore.addSampleReports(
-                            merchantId: merchant.id,
-                            method: .foreignCard,
-                            outcomes: [.worked, .worked, .worked, .worked]
-                        )
-                    }
-                }
-                #endif
             }
             .navigationTitle(name.map { Text($0) } ?? Text("Store on the map"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
             .task {
                 // A store first seen through someone else's report has no name on this iPhone yet.
                 name = merchant.name
