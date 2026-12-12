@@ -2,7 +2,7 @@
 // DeployBar raises these values to match the App Store when it deploys. Do not set them in project.pbxproj.
 
 // Marketing version (shown on the App Store)
-MARKETING_VERSION = 0.1.0
+MARKETING_VERSION = 2026.50.1
 
 // Build number
-CURRENT_PROJECT_VERSION = 1
+CURRENT_PROJECT_VERSION = 2
