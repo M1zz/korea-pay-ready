@@ -16,8 +16,18 @@ struct CloudKitLiveTests {
         try await cloud.upload(report)
         try await cloud.upload(report) // A retried upload must not fail.
 
-        let fetched = try await cloud.fetch(since: .now.addingTimeInterval(-3600))
-        #expect(fetched.contains(report))
+        // The query index catches up a little after the save; CloudKit keeps dates to the millisecond.
+        var found: PaymentReport?
+        for _ in 0..<15 where found == nil {
+            found = try await cloud.fetch(since: .now.addingTimeInterval(-3600)).first { $0.id == report.id }
+            if found == nil { try await Task.sleep(for: .seconds(2)) }
+        }
+        #expect(found?.merchantId == report.merchantId)
+        #expect(found?.method == .applePay)
+        #expect(found?.outcome == .worked)
+        #expect(found?.cardBrand == .visa)
+        #expect(found?.installId == report.installId)
+        #expect(abs((found?.createdAt ?? .distantPast).timeIntervalSince(report.createdAt)) < 0.01)
 
         _ = try await CKContainer(identifier: CloudKitReportCloud.containerIdentifier)
             .publicCloudDatabase.deleteRecord(withID: CKRecord.ID(recordName: report.id.uuidString))
