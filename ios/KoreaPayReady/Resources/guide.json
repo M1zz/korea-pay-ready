@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updatedAt": "2026-12-12",
   "sections": [
     {
@@ -377,26 +377,50 @@
         {
           "id": "delivery-baemin",
           "title": {
-            "en": "Try Baemin, keep Shuttle as a backup",
-            "zh-Hans": "先试 Baemin，Shuttle 作备选",
-            "ja": "まず Baemin、だめなら Shuttle",
-            "ko": "배민을 먼저, 안 되면 Shuttle"
+            "en": "Order delivery on Baemin without a Korean number",
+            "zh-Hans": "不用韩国手机号也能用 Baemin 点外卖",
+            "ja": "韓国の番号なしで Baemin のデリバリーを頼む",
+            "ko": "한국 번호 없이 배민으로 배달 주문하기"
           },
           "body": {
-            "en": "Recent reports say Baemin lets you verify an overseas phone number by text and pay with a foreign card, including through Apple Pay. Reports disagree, so test it on day one.",
-            "zh-Hans": "最近有报道称 Baemin 可以用境外手机号短信验证，并用境外卡（包括 Apple Pay）付款。说法不一，第一天就试一下。",
-            "ja": "最近の情報では、Baemin は海外の電話番号を SMS で認証でき、海外カード(Apple Pay 含む)で払えるとのこと。情報が分かれているので初日に試しましょう。",
-            "ko": "최근 후기로는 배민에서 해외 번호를 문자로 인증하고 해외 카드(Apple Pay 포함)로 낼 수 있다고 합니다. 후기가 엇갈리니 첫날 해 봅니다."
+            "en": "Baemin lets visitors order without an account: verify your overseas number by text at checkout and pay with a foreign card, Apple Pay, Alipay+ or WeChat Pay. Shuttle is the English backup.",
+            "zh-Hans": "Baemin 支持游客不注册直接下单：结账时用境外手机号短信验证，再用境外卡、Apple Pay、Alipay+ 或微信支付付款。Shuttle 是英文备选。",
+            "ja": "Baemin は会員登録なしで注文できます。注文時に海外の電話番号を SMS で認証し、海外カード、Apple Pay、Alipay+、WeChat Pay で払います。英語の Shuttle が予備です。",
+            "ko": "배민은 가입 없이 주문할 수 있습니다. 주문할 때 해외 번호를 문자로 인증하고 해외 카드, Apple Pay, Alipay+, 위챗페이로 냅니다. 영어로 쓰는 Shuttle 이 대안입니다."
           },
           "appliesTo": null,
-          "lastVerified": null,
+          "lastVerified": "2026-12-12",
           "sourceURL": "https://koreasorted.com/food-delivery-korea-foreigners/",
           "steps": [
             {
-              "en": "Install Baemin (배달의민족) before you fly and try signing up with your own phone number.",
-              "zh-Hans": "出发前安装 Baemin（배달의민족），试着用自己的手机号注册。",
-              "ja": "出発前に Baemin(배달의민족)を入れ、自分の電話番号で登録を試します。",
-              "ko": "출국 전에 배달의민족을 깔고 내 전화번호로 가입해 봅니다."
+              "en": "Install Baemin (배달의민족) and switch the language to English, Chinese or Japanese in settings.",
+              "zh-Hans": "安装 Baemin（배달의민족），在设置里把语言换成英文、中文或日文。",
+              "ja": "Baemin(배달의민족)を入れ、設定で英語・中国語・日本語に切り替えます。",
+              "ko": "배달의민족을 깔고 설정에서 영어·중국어·일본어로 바꿉니다."
+            },
+            {
+              "en": "When it asks you to log in, close it or tap Browse to continue without an account.",
+              "zh-Hans": "弹出登录窗口时，点关闭或“Browse（随便看看）”，不注册直接进入。",
+              "ja": "ログイン画面が出たら閉じるか「Browse(見て回る)」を押して、登録せずに入ります。",
+              "ko": "로그인 창이 뜨면 닫거나 \"둘러보기\" 를 눌러 가입 없이 들어갑니다."
+            },
+            {
+              "en": "Enter the address, add food to the cart and tap Order. Change the country code, enter your own number and type the 4-digit code from the text.",
+              "zh-Hans": "输入地址，把餐点加入购物车后点“Order”。把国家代码改成你的国家，输入手机号，再填短信里的 4 位验证码。",
+              "ja": "住所を入れ、カートに入れて「Order」を押します。国番号を自分の国に変えて番号を入力し、SMS の4桁コードを入れます。",
+              "ko": "주소를 넣고 장바구니에 담아 주문하기를 누릅니다. 국가 번호를 내 나라로 바꿔 번호를 넣고, 문자로 온 4자리 인증번호를 넣습니다."
+            },
+            {
+              "en": "At payment, tap other payment methods and choose an overseas card, Apple Pay, Alipay+ or WeChat Pay.",
+              "zh-Hans": "付款时点“其他支付方式”，选择境外卡、Apple Pay、Alipay+ 或微信支付。",
+              "ja": "支払い画面で「他の決済手段」を押し、海外カード、Apple Pay、Alipay+、WeChat Pay を選びます。",
+              "ko": "결제창에서 다른 결제수단을 눌러 해외 카드, Apple Pay, Alipay+, 위챗페이 중에서 고릅니다."
+            },
+            {
+              "en": "You must receive texts on your number while roaming; a data-only eSIM may not get the code. Alcohol can't be ordered.",
+              "zh-Hans": "你的号码需要能在漫游时收短信；只有流量的 eSIM 可能收不到验证码。不能点酒类。",
+              "ja": "ローミングで SMS を受け取れる必要があります。データ専用の eSIM ではコードが届かないことがあります。お酒は注文できません。",
+              "ko": "로밍으로 문자를 받을 수 있어야 합니다. 데이터 전용 eSIM 은 인증번호가 안 올 수 있습니다. 술은 주문할 수 없습니다."
             },
             {
               "en": "Hotels often don't let riders up. Enter the hotel name and street address, and in the delivery note write \"I will pick up at the lobby\" (1층 로비에서 받겠습니다).",
@@ -417,10 +441,10 @@
               "ko": "한강공원은 주소가 없습니다. \"여의도 한강공원 배달존\" 처럼 배달존을 검색해 고르고, 앱 알림을 켜 둡니다."
             },
             {
-              "en": "If Baemin fails, Shuttle works without a Korean number. It mainly covers Itaewon, Gangnam and Hongdae.",
-              "zh-Hans": "Baemin 不行的话，Shuttle 不需要韩国手机号，主要覆盖梨泰院、江南和弘大。",
-              "ja": "Baemin がだめなら Shuttle は韓国の番号なしで使えます。主に梨泰院、江南、弘大が対象です。",
-              "ko": "배민이 안 되면 Shuttle 은 한국 번호 없이 됩니다. 주로 이태원, 강남, 홍대 지역입니다."
+              "en": "If Baemin doesn't work, try Shuttle: sign up with email, pay with a foreign card or PayPal, all in English. It covers Itaewon, Gangnam, Hongdae and a few other areas, mostly 11 am–11 pm, with fewer stores and higher fees.",
+              "zh-Hans": "Baemin 不行就用 Shuttle：用邮箱注册，可用境外卡或 PayPal 付款，全英文。覆盖梨泰院、江南、弘大等部分地区，营业时间多为上午 11 点到晚上 11 点，商家较少，配送费稍高。",
+              "ja": "Baemin がだめなら Shuttle を。メールで登録し、海外カードや PayPal で払え、すべて英語です。梨泰院・江南・弘大など一部地域で、主に11時〜23時。店は少なめで配達料は高めです。",
+              "ko": "배민이 안 되면 Shuttle 을 씁니다. 이메일로 가입하고 해외 카드나 PayPal 로 내며 모두 영어입니다. 이태원·강남·홍대 등 일부 지역, 주로 오전 11시–밤 11시이고 가게가 적고 배달비가 조금 더 비쌉니다."
             }
           ]
         }
