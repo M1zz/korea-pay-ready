@@ -10,6 +10,24 @@
             "state" : "new",
             "value" : "Pay Ready"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay Ready"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay Ready"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay Ready"
+          }
         }
       }
     },
@@ -20,6 +38,24 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "KoreaPayReady"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KoreaPayReady"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KoreaPayReady"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "KoreaPayReady"
           }
         }
