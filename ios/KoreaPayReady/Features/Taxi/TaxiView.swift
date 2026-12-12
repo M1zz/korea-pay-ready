@@ -161,6 +161,7 @@ struct TaxiView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("taxi.startRide")
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(estimate.assumptions, id: \.self) { Text($0) }
@@ -346,6 +347,7 @@ private struct RideInProgressSection: View {
 
             Button("End ride", role: .destructive, action: onEnd)
                 .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("taxi.endRide")
         } footer: {
             Text("Counted from your location like a real meter: by distance when moving, by time in slow traffic, with the night surcharge for each moment. Your location is used only until you end the ride.")
         }

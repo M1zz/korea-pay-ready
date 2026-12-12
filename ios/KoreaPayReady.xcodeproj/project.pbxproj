@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A1000000000000000000003B /* KoreaPayReadyClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001B /* KoreaPayReadyClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A1000000000000000000003C /* KoreaPayReadyWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001C /* KoreaPayReadyWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -18,13 +17,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000008;
 			remoteInfo = KoreaPayReady;
-		};
-		A1000000000000000000003D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A10000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A10000000000000000000022;
-			remoteInfo = KoreaPayReadyClip;
 		};
 		A1000000000000000000003E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -43,17 +35,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		A10000000000000000000039 /* Embed App Clips */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
-			dstSubfolderSpec = 16;
-			files = (
-				A1000000000000000000003B /* KoreaPayReadyClip.app in Embed App Clips */,
-			);
-			name = "Embed App Clips";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		A1000000000000000000003A /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -452,11 +433,6 @@
 			isa = PBXTargetDependency;
 			target = A10000000000000000000008 /* KoreaPayReady */;
 			targetProxy = A10000000000000000000010 /* PBXContainerItemProxy */;
-		};
-		A10000000000000000000040 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A10000000000000000000022 /* KoreaPayReadyClip */;
-			targetProxy = A1000000000000000000003D /* PBXContainerItemProxy */;
 		};
 		A10000000000000000000041 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
