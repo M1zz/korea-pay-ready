@@ -51,7 +51,10 @@ struct MapTabView: View {
                     ContentUnavailableView("Map data unavailable", systemImage: "map", description: Text(loadError))
                 }
             }
-            .task { loadMerchants() }
+            .task {
+                loadMerchants()
+                await reportStore.sync()
+            }
         }
     }
 

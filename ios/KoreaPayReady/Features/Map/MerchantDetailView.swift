@@ -86,6 +86,12 @@ struct MerchantDetailView: View {
         switch reportStore.submit(report) {
         case .accepted:
             message = "Thanks! Your report helps the next visitor."
+            Task {
+                await reportStore.sync()
+                if reportStore.pendingIDs.contains(report.id) {
+                    message = "Saved on this iPhone. It will be shared once you're online and signed in to iCloud."
+                }
+            }
         case .alreadyReportedToday:
             message = "You already reported this store today."
         }

@@ -2647,6 +2647,29 @@
           }
         }
       }
+    },
+    "Saved on this iPhone. It will be shared once you're online and signed in to iCloud." : {
+      "comment" : "Shown after a payment report could not be uploaded yet.",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 아이폰에 저장했어요. 인터넷에 연결되고 iCloud 에 로그인되어 있으면 공유됩니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この iPhone に保存しました。インターネットにつながり、iCloud にサインインしていれば共有されます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已保存在这台 iPhone 上。联网并登录 iCloud 后就会分享出去。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

@@ -26,7 +26,7 @@ The moat is the payment-acceptance dataset, not the code.
 
 ## Tech stack
 - iOS: Swift 6 (strict concurrency), SwiftUI, iOS 17+, MapKit for SwiftUI, SwiftData, ActivityKit, App Clip target.
-- Backend: Cloudflare Workers + D1 (SQLite). TypeScript. One API used by app, App Clip, and web.
+- Reports: CloudKit public database (ADR 0003). Planned later for web/App Clip writes: Cloudflare Workers + D1 (TypeScript).
 - Merchant web: Cloudflare Pages, static site, PDF generated in the browser.
 - Tests: Swift Testing for logic, XCUITest for flows. Workers: Vitest.
 
