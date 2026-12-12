@@ -230,3 +230,17 @@ https://m1zz.github.io/korea-pay-ready/zh-Hans/privacy.html
 ### 마케팅 URL
 
 https://m1zz.github.io/korea-pay-ready/zh-Hans/index.html
+
+## 연령 등급
+
+<!-- 사용자 신고 (2026-12-12): 내용 문항 전부 해당 없음. -->
+해당 없음
+
+## 카테고리
+
+여행
+
+## 콘텐츠 권한
+
+<!-- 사용자 확인 (2026-12-12): 그림·문구는 직접 만들었고, 지도는 Apple 지도, 글꼴은 시스템 글꼴만 쓴다. -->
+없음
