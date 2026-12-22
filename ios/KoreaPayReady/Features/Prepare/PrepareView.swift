@@ -54,6 +54,7 @@ struct PrepareView: View {
                             .textCase(nil)
                     }
                 }
+                TipMenu()
             }
             .animation(.snappy, value: hasLearnedSwipe)
             .sensoryFeedback(trigger: profileStore.checkedItemIDs.count) { old, new in

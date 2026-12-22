@@ -1,5 +1,27 @@
 # Release notes
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+앱이 도움이 됐다면 개발자를 응원할 수 있어요
+준비 탭 맨 아래에 응원하기가 생겼습니다
+
+### App Store (English)
+
+Finding the app useful? You can now tip the developer
+Find it at the bottom of the Prepare tab
+
+### App Store (日本語)
+
+アプリが役に立ったら開発者を応援できます
+準備タブのいちばん下に追加しました
+
+### App Store (简体中文)
+
+觉得好用的话，现在可以支持开发者
+入口在准备页面的最下方
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어)

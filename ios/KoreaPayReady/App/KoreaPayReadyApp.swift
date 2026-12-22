@@ -17,6 +17,7 @@ struct KoreaPayReadyApp: App {
                 .environment(placeDirectory)
                 .environment(rideLogStore)
                 .environment(exchangeRateStore)
+                .task { await TipJar.shared.start() }
                 .onChange(of: scenePhase) { _, phase in
                     // Send queued reports and pick up new ones whenever the app comes back.
                     if phase == .active { Task { await reportStore.sync() } }
